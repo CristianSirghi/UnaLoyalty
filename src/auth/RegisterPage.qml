@@ -3,8 +3,8 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import UnaLoyalty
 
-// Contul nou: prenumele, numele, telefonul. Telefonul se confirmă cu codul primit prin SMS
-// (pagina codului); contul se creează abia după cod. Dacă numărul are deja un cont, omul
+// Contul nou: prenumele, numele, data nașterii, telefonul. Telefonul se confirmă cu codul primit
+// prin SMS (pagina codului); contul (și cardul lui activ) se creează abia după cod. Dacă numărul are deja un cont, omul
 // alege: intră în el sau numărul e acum al lui (trece la contul nou).
 Page {
     id: page
@@ -12,6 +12,7 @@ Page {
 
     property string phone
     property string nameError
+    property string birthDateError
     property string phoneError
     property string errorText
 
@@ -21,13 +22,15 @@ Page {
 
     function clearErrors() {
         page.nameError = ""
+        page.birthDateError = ""
         page.phoneError = ""
         page.errorText = ""
     }
 
     function submit(force) {
         clearErrors()
-        SessionService.startRegistration(firstName.text, lastName.text, phoneField.text, force)
+        SessionService.startRegistration(firstName.text, lastName.text, birthDate.value,
+                                         phoneField.text, force)
     }
 
     Component.onCompleted: {
@@ -47,6 +50,8 @@ Page {
                 takenDialog.open()
             else if (code === "name_invalid")
                 page.nameError = message
+            else if (code === "birth_date_invalid")
+                page.birthDateError = message
             else if (code === "phone_invalid")
                 page.phoneError = message
             else
@@ -104,7 +109,24 @@ Page {
                 maximumLength: 64
                 enterKeyType: Qt.EnterKeyNext
                 onTextChanged: page.nameError = ""
-                onAccepted: phoneField.focusField()
+                // Următorul câmp e data: tastatura se închide și urcă rolele.
+                onAccepted: {
+                    Qt.inputMethod.hide()
+                    birthDate.openPicker()
+                }
+            }
+
+            AppDateField {
+                id: birthDate
+                Layout.fillWidth: true
+                label: qsTr("Date of birth")
+                maximumDate: new Date()
+                errorText: page.birthDateError
+                onPicked: {
+                    page.birthDateError = ""
+                    if (phoneField.text.trim() === "")
+                        phoneField.focusField()
+                }
             }
 
             AppTextField {
@@ -134,7 +156,7 @@ Page {
                 Layout.fillWidth: true
                 text: qsTr("Continue")
                 enabled: firstName.text.trim() !== "" && lastName.text.trim() !== ""
-                         && phoneField.text.trim() !== ""
+                         && birthDate.hasValue && phoneField.text.trim() !== ""
                 busy: SessionService.busy
                 onClicked: page.submit(false)
             }

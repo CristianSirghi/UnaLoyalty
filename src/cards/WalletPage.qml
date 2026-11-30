@@ -12,16 +12,23 @@ import UnaLoyalty
 //  - sub bandă, plăcile cu punctele și regulile cardului ales;
 //  - apoi ultimele bonuri ale cardului ales (sau un desen, dacă nu are).
 // Datele vin din C++ (CardsService, ReceiptsModel); aici doar se afișează.
+// Reîmprospătarea (punctele după o plată): trasă în jos (pull to refresh), la fiecare 30 s cât
+// portofelul e pe ecran și de fiecare dată când revine pe ecran (din alt tab, din alt ecran,
+// la întoarcerea în aplicație). În Back, punctele ajung la cel mult un minut după bon
+// (job-ul pkg_cards.sync_sales).
 Page {
     id: page
     title: qsTr("My cards")
 
     background: Rectangle { color: Theme.background }
 
-    // Cardurile: lățimea lasă să se vadă marginea următorului, ca să se înțeleagă
-    // că se pot derula.
-    readonly property real cardWidth: Math.min(width - 90, 340)
-    readonly property real cardStep: cardWidth + Theme.spaceM
+    // Cardurile: câte unul, centrat, pe toată lățimea fără margini (cel mult 420 px, pe
+    // tabletă). Vecinii nu se văd (Kristian, 30.11.2026): că se pot derula o spun punctele
+    // de pagină. Între carduri e cel puțin o margine, ca nici umbra vecinului să nu intre.
+    readonly property real cardWidth: Math.min(width - Theme.spaceXl * 2, 420)
+    readonly property real cardSideMargin: (width - cardWidth) / 2
+    readonly property real cardGap: cardSideMargin + Theme.spaceS
+    readonly property real cardStep: cardWidth + cardGap
     readonly property real cardHeight: cardRepeater.count > 0 && cardRepeater.itemAt(0)
                                        ? cardRepeater.itemAt(0).implicitHeight : 320
 
@@ -54,10 +61,34 @@ Page {
         limit: 3
     }
 
+    function refreshAll() {
+        CardsService.refresh()
+        recentReceipts.refresh()
+    }
+
+    // Portofelul e chiar acum pe ecran, cu aplicația deschisă.
+    readonly property bool live: visible && Application.state === Qt.ApplicationActive
+                                 && SessionService.signedIn
+    onLiveChanged: {
+        if (live)
+            refreshAll()
+    }
+
+    Timer {
+        interval: 30000
+        repeat: true
+        running: page.live
+        onTriggered: page.refreshAll()
+    }
+
     AppFlickable {
         id: scroller
         anchors.fill: parent
         contentHeight: content.implicitHeight + Theme.spaceXxl
+        pullToRefresh: true
+        refreshing: CardsService.refreshing || recentReceipts.refreshing
+        refreshTopMargin: page.SafeArea.margins.top
+        onRefreshRequested: page.refreshAll()
 
         ColumnLayout {
             id: content
@@ -116,7 +147,7 @@ Page {
                         id: carousel
                         Layout.fillWidth: true
                         Layout.preferredHeight: page.cardHeight + 12   // loc pentru umbră
-                        contentWidth: cardsRow.width + Theme.spaceXl * 2
+                        contentWidth: cardsRow.width + page.cardSideMargin * 2
                         contentHeight: height
                         flickableDirection: Flickable.HorizontalFlick
                         boundsBehavior: Flickable.StopAtBounds
@@ -154,8 +185,8 @@ Page {
 
                         Row {
                             id: cardsRow
-                            x: Theme.spaceXl
-                            spacing: Theme.spaceM
+                            x: page.cardSideMargin
+                            spacing: page.cardGap
 
                             Repeater {
                                 id: cardRepeater

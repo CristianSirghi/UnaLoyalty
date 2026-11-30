@@ -43,6 +43,18 @@ QHash<int, QByteArray> CardsModel::roleNames() const
 
 void CardsModel::setCards(const QList<Card> &cards)
 {
+    // Aceleași carduri, în aceeași ordine (o reîmprospătare): se schimbă doar valorile
+    // (punctele), fără reset, ca portofelul să-și păstreze delegații, cardul ales și banda.
+    bool sameCards = cards.size() == m_cards.size();
+    for (qsizetype i = 0; sameCards && i < cards.size(); ++i)
+        sameCards = cards.at(i).id == m_cards.at(i).id;
+    if (sameCards) {
+        m_cards = cards;
+        if (!m_cards.isEmpty())
+            emit dataChanged(index(0), index(int(m_cards.size()) - 1));
+        return;
+    }
+
     beginResetModel();
     m_cards = cards;
     endResetModel();

@@ -78,11 +78,12 @@ Item {
             }
         }
 
-        // Codul QR: atingerea îl mărește pe tot ecranul
+        // Codul QR: crește odată cu cardul (cam jumătate din lățime, cel mult 220 px);
+        // atingerea îl mărește pe tot ecranul.
         AbstractButton {
             Layout.alignment: Qt.AlignHCenter
-            implicitWidth: 168
-            implicitHeight: 168
+            implicitWidth: Math.round(Math.min(card.width * 0.55, 220))
+            implicitHeight: implicitWidth
             Accessible.name: qsTr("Card QR code; tap to enlarge")
             onClicked: card.showCodeRequested()
 

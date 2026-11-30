@@ -59,17 +59,23 @@ QString SessionService::testCode() const { return m_testCode; }
 int SessionService::resendAfter() const { return m_resendAfter; }
 
 void SessionService::startRegistration(const QString &firstName, const QString &lastName,
-                                       const QString &phone, bool force)
+                                       const QDate &birthDate, const QString &phone, bool force)
 {
     m_purpose = Purpose::Register;
     m_channel = QStringLiteral("sms");
     m_target = phone.trimmed();
     m_pendingFirstName = firstName.trimmed();
     m_pendingLastName = lastName.trimmed();
+    m_pendingBirthDate = birthDate;
     m_force = force;
 
     if (m_pendingFirstName.isEmpty() || m_pendingLastName.isEmpty()) {
         fail(QStringLiteral("name_invalid"), {}, false);
+        return;
+    }
+    // Ca pe server: o zi între 1900 și azi.
+    if (!birthDate.isValid() || birthDate.year() < 1900 || birthDate > QDate::currentDate()) {
+        fail(QStringLiteral("birth_date_invalid"), {}, false);
         return;
     }
     requestCode();
@@ -193,6 +199,7 @@ void SessionService::confirmCode(const QString &code)
         command = QStringLiteral("register");
         params.insert(QStringLiteral("first_name"), m_pendingFirstName);
         params.insert(QStringLiteral("last_name"), m_pendingLastName);
+        params.insert(QStringLiteral("birth_date"), m_pendingBirthDate.toString(Qt::ISODate));
     }
 
     ApiClient::instance()->commandPost(
@@ -227,6 +234,7 @@ void SessionService::finishSession(const QJsonValue &data)
     m_testCode.clear();
     m_pendingFirstName.clear();
     m_pendingLastName.clear();
+    m_pendingBirthDate = {};
 
     setAccount(answer.value(QLatin1String("ACCOUNT")).toObject());
     emit signedInChanged();
@@ -284,6 +292,28 @@ void SessionService::updateName(const QString &firstName, const QString &lastNam
             // Răspunsul e contul, ca la get_account.
             self->setAccount(result.data.toObject());
             emit self->nameUpdated();
+        });
+}
+
+void SessionService::removeEmail()
+{
+    if (m_busy || m_token.isEmpty())
+        return;
+
+    setBusy(true);
+    ApiClient::instance()->commandPost(
+        QStringLiteral("remove_email"), {},
+        [self = QPointer<SessionService>(this)](const ApiClient::Result &result) {
+            if (!self)
+                return;
+            self->setBusy(false);
+            if (!result.ok) {
+                self->fail(result.error, result.data, result.network);
+                return;
+            }
+            // Răspunsul e contul, fără email (ca la get_account).
+            self->setAccount(result.data.toObject());
+            emit self->emailRemoved();
         });
 }
 
@@ -358,6 +388,8 @@ QString SessionService::messageFor(const QString &code, const QJsonValue &data) 
         return tr("The email address is wrong. Enter a different address.");
     if (code == u"name_invalid")
         return tr("Enter your first and last name.");
+    if (code == u"birth_date_invalid")
+        return tr("Choose your date of birth.");
     if (code == u"account_not_found")
         return byEmail ? tr("There is no account with this email.")
                        : tr("There is no account with this phone number.");
@@ -365,6 +397,8 @@ QString SessionService::messageFor(const QString &code, const QJsonValue &data) 
         return tr("This phone number already has an account.");
     if (code == u"email_taken")
         return tr("This email belongs to another account.");
+    if (code == u"email_required")
+        return tr("You can't delete the email: it's the only way to sign in to your account.");
     if (code == u"too_soon")
         return tr("Wait %n second(s) before asking for a new code.", nullptr, retry);
     if (code == u"too_many")

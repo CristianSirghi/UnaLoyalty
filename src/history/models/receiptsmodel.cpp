@@ -118,6 +118,8 @@ QHash<int, QByteArray> ReceiptsModel::roleNames() const
 void ReceiptsModel::load()
 {
     // Bonurile cardului vechi dispar imediat: să nu apară o clipă sub cardul nou.
+    // O reîmprospătare a cardului vechi nu mai contează (răspunsul ei e ignorat).
+    setRefreshing(false);
     setReceipts({});
     if (m_barcode.isEmpty()) {
         setLoading(false);
@@ -125,6 +127,25 @@ void ReceiptsModel::load()
     }
 
     setLoading(true);
+    request();
+}
+
+bool ReceiptsModel::refreshing() const
+{
+    return m_refreshing;
+}
+
+void ReceiptsModel::refresh()
+{
+    // Fără card sau cu o cerere deja în drum: răspunsul ei aduce oricum datele.
+    if (m_barcode.isEmpty() || m_loading || m_refreshing)
+        return;
+    setRefreshing(true);
+    request();
+}
+
+void ReceiptsModel::request()
+{
     const QString barcode = m_barcode;
     ApiClient::instance()->command(
         QStringLiteral("get_receipts"),
@@ -134,6 +155,7 @@ void ReceiptsModel::load()
             if (!self || self->m_barcode != barcode)
                 return;
             self->setLoading(false);
+            self->setRefreshing(false);
             if (!result.ok) {
                 qWarning() << "get_receipts:" << result.error;
                 return;
@@ -154,6 +176,14 @@ void ReceiptsModel::setReceipts(const QList<Receipt> &receipts)
     m_receipts = receipts;
     endResetModel();
     emit countChanged();
+}
+
+void ReceiptsModel::setRefreshing(bool refreshing)
+{
+    if (m_refreshing == refreshing)
+        return;
+    m_refreshing = refreshing;
+    emit refreshingChanged();
 }
 
 void ReceiptsModel::setLoading(bool loading)

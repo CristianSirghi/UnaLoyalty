@@ -42,6 +42,19 @@ QString Format::shortDateTime(const QDateTime &value) const
     return dateTime(value);
 }
 
+QString Format::longDate(const QDate &value) const
+{
+    // „d MMMM yyyy” cu luna la genitiv în română / rusă („19 апреля 1994”), cum o scrie QLocale.
+    return QLocale().toString(value, QStringLiteral("d MMMM yyyy"));
+}
+
+QString Format::monthName(int month) const
+{
+    // Forma de sine stătătoare („апрель”, nu „апреля”), cu literă mare: e un rând dintr-o listă.
+    const QString name = QLocale().standaloneMonthName(month, QLocale::LongFormat);
+    return name.isEmpty() ? name : name.left(1).toUpper() + name.mid(1);
+}
+
 QString Format::phone(const QString &value) const
 {
     // În Back telefonul e scris local („060000002”), uneori poate și cu prefixul

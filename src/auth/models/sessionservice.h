@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QDate>
 #include <QJsonObject>
 #include <QJsonValue>
 #include <QObject>
@@ -9,15 +10,18 @@
 // Contul clientului și sesiunea lui, pentru QML: SessionService.signedIn, .busy, .firstName...
 // Regulile stau pe server (pachetul PG_LOYALTY, docs/SCOP.md „Conturile”); aici doar pașii:
 //
-//   înregistrare: startRegistration(prenume, nume, telefon) → cod prin SMS → confirmCode(cod)
+//   înregistrare: startRegistration(prenume, nume, data nașterii, telefon) → cod prin SMS
+//                 → confirmCode(cod); serverul face și cardul activ al contului
 //   intrare:      startSignIn("sms", telefon) sau startSignIn("email", email) → confirmCode(cod)
 //   ieșire:       signOut();   ștergerea contului: deleteAccount()
 //   numele:       updateName(prenume, nume) → nameUpdated
 //   emailul:      startAddEmail(email) → cod pe email → confirmCode(cod) → emailAdded
+//                 removeEmail() → emailRemoved
 //
 // Paginile ascultă semnalele: codeSent (deschide pagina codului), signedInChanged
 // (aplicația trece la portofel / la prima pagină), nameUpdated (pagina numelui se închide),
-// emailAdded (pagina codului se întoarce la datele personale),
+// emailAdded (pagina codului se întoarce la datele personale), emailRemoved (pagina datelor
+// personale se închide),
 // requestFailed (eroarea, cu codul serverului, ca pagina să aleagă ce face, ex. dialogul
 // la „phone_registered”).
 //
@@ -62,9 +66,11 @@ public:
     int resendAfter() const;
 
     // Cont nou: SMS cu cod pe telefon. force = omul a confirmat că numărul, deja al altui
-    // cont, e acum al lui (după requestFailed("phone_registered", ...)).
+    // cont, e acum al lui (după requestFailed("phone_registered", ...)). Data nașterii pleacă
+    // la server odată cu numele, după cod (persoana și cardul din Back o cer).
     Q_INVOKABLE void startRegistration(const QString &firstName, const QString &lastName,
-                                       const QString &phone, bool force = false);
+                                       const QDate &birthDate, const QString &phone,
+                                       bool force = false);
     // Intrare: channel "sms" (target = telefonul) sau "email".
     Q_INVOKABLE void startSignIn(const QString &channel, const QString &target);
     // Emailul contului (din Profil): cod pe email, confirmat tot cu confirmCode. După asta se
@@ -94,6 +100,7 @@ signals:
     void codeSent();
     void nameUpdated();
     void emailAdded();
+    void emailRemoved();
     // code: codul serverului ("code_invalid", "phone_registered"...) sau "network";
     // message: textul pentru om, deja tradus.
     void requestFailed(const QString &code, const QString &message);
@@ -123,6 +130,7 @@ private:
     QString m_target;           // cum l-a scris omul
     QString m_pendingFirstName; // la înregistrare
     QString m_pendingLastName;
+    QDate m_pendingBirthDate;
     bool m_force = false;
     QString m_requestId;
     QString m_codeTarget;

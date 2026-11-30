@@ -56,6 +56,37 @@
     </message>
 </context>
 <context>
+    <name>AppDateField</name>
+    <message>
+        <location filename="../src/components/inputs/AppDateField.qml" line="20"/>
+        <source>Choose a date</source>
+        <translation>Выберите дату</translation>
+    </message>
+</context>
+<context>
+    <name>AppDatePickerSheet</name>
+    <message>
+        <location filename="../src/components/dialogs/AppDatePickerSheet.qml" line="191"/>
+        <source>Day</source>
+        <translation>День</translation>
+    </message>
+    <message>
+        <location filename="../src/components/dialogs/AppDatePickerSheet.qml" line="202"/>
+        <source>Month</source>
+        <translation>Месяц</translation>
+    </message>
+    <message>
+        <location filename="../src/components/dialogs/AppDatePickerSheet.qml" line="212"/>
+        <source>Year</source>
+        <translation>Год</translation>
+    </message>
+    <message>
+        <location filename="../src/components/dialogs/AppDatePickerSheet.qml" line="242"/>
+        <source>Done</source>
+        <translation>Готово</translation>
+    </message>
+</context>
+<context>
     <name>AppDialog</name>
     <message>
         <location filename="../src/components/dialogs/AppDialog.qml" line="24"/>
@@ -138,47 +169,67 @@
 <context>
     <name>PersonalDetailsPage</name>
     <message>
-        <location filename="../src/profile/PersonalDetailsPage.qml" line="15"/>
+        <location filename="../src/profile/PersonalDetailsPage.qml" line="18"/>
         <source>Personal details</source>
         <translation>Личные данные</translation>
     </message>
     <message>
-        <location filename="../src/profile/PersonalDetailsPage.qml" line="114"/>
+        <location filename="../src/profile/PersonalDetailsPage.qml" line="47"/>
+        <source>Delete email?</source>
+        <translation>Удалить email?</translation>
+    </message>
+    <message>
+        <location filename="../src/profile/PersonalDetailsPage.qml" line="48"/>
+        <source>You&apos;ll only be able to sign in with your phone number.</source>
+        <translation>Войти в аккаунт можно будет только по номеру телефона.</translation>
+    </message>
+    <message>
+        <location filename="../src/profile/PersonalDetailsPage.qml" line="49"/>
+        <source>Delete email</source>
+        <translation>Удалить email</translation>
+    </message>
+    <message>
+        <location filename="../src/profile/PersonalDetailsPage.qml" line="50"/>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <location filename="../src/profile/PersonalDetailsPage.qml" line="165"/>
         <source>First name</source>
         <translation>Имя</translation>
     </message>
     <message>
-        <location filename="../src/profile/PersonalDetailsPage.qml" line="125"/>
+        <location filename="../src/profile/PersonalDetailsPage.qml" line="176"/>
         <source>Last name</source>
         <translation>Фамилия</translation>
     </message>
     <message>
-        <location filename="../src/profile/PersonalDetailsPage.qml" line="138"/>
+        <location filename="../src/profile/PersonalDetailsPage.qml" line="192"/>
         <source>We&apos;ll send a code to confirm it.</source>
         <translation>Мы отправим код для подтверждения.</translation>
     </message>
     <message>
-        <location filename="../src/profile/PersonalDetailsPage.qml" line="154"/>
+        <location filename="../src/profile/PersonalDetailsPage.qml" line="210"/>
         <source>Phone number</source>
         <translation>Номер телефона</translation>
     </message>
     <message>
-        <location filename="../src/profile/PersonalDetailsPage.qml" line="156"/>
+        <location filename="../src/profile/PersonalDetailsPage.qml" line="212"/>
         <source>You sign in with this number.</source>
         <translation>По этому номеру вы входите в аккаунт.</translation>
     </message>
     <message>
-        <location filename="../src/profile/PersonalDetailsPage.qml" line="135"/>
+        <location filename="../src/profile/PersonalDetailsPage.qml" line="186"/>
         <source>Email</source>
         <translation>Email</translation>
     </message>
     <message>
-        <location filename="../src/profile/PersonalDetailsPage.qml" line="137"/>
+        <location filename="../src/profile/PersonalDetailsPage.qml" line="191"/>
         <source>You can also sign in with this email.</source>
         <translation>По этому email вы тоже можете входить в аккаунт.</translation>
     </message>
     <message>
-        <location filename="../src/profile/PersonalDetailsPage.qml" line="171"/>
+        <location filename="../src/profile/PersonalDetailsPage.qml" line="227"/>
         <source>Save</source>
         <translation>Сохранить</translation>
     </message>
@@ -339,47 +390,52 @@
         <translation>Создать аккаунт</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="59"/>
+        <location filename="../src/auth/RegisterPage.qml" line="64"/>
         <source>This number already has an account</source>
         <translation>У этого номера уже есть аккаунт</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="60"/>
+        <location filename="../src/auth/RegisterPage.qml" line="65"/>
         <source>If the account is yours, sign in. If you got this number recently and the old account isn&apos;t yours, create a new one: the number will move to it.</source>
         <translation>Если аккаунт ваш, войдите в него. Если вы недавно получили этот номер и старый аккаунт не ваш, создайте новый: номер перейдёт к нему.</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="61"/>
+        <location filename="../src/auth/RegisterPage.qml" line="66"/>
         <source>Sign in</source>
         <translation>Войти</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="62"/>
+        <location filename="../src/auth/RegisterPage.qml" line="67"/>
         <source>The number is mine now</source>
         <translation>Теперь это мой номер</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="92"/>
+        <location filename="../src/auth/RegisterPage.qml" line="97"/>
         <source>First name</source>
         <translation>Имя</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="103"/>
+        <location filename="../src/auth/RegisterPage.qml" line="108"/>
         <source>Last name</source>
         <translation>Фамилия</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="113"/>
+        <location filename="../src/auth/RegisterPage.qml" line="122"/>
+        <source>Date of birth</source>
+        <translation>Дата рождения</translation>
+    </message>
+    <message>
+        <location filename="../src/auth/RegisterPage.qml" line="135"/>
         <source>Phone number</source>
         <translation>Номер телефона</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="116"/>
+        <location filename="../src/auth/RegisterPage.qml" line="138"/>
         <source>We&apos;ll send a code by SMS to confirm it.</source>
         <translation>Мы отправим код по SMS для подтверждения.</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="135"/>
+        <location filename="../src/auth/RegisterPage.qml" line="157"/>
         <source>Continue</source>
         <translation>Продолжить</translation>
     </message>
@@ -387,47 +443,57 @@
 <context>
     <name>SessionService</name>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="354"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="384"/>
         <source>No connection to the server. Check the internet and try again.</source>
         <translation>Нет связи с сервером. Проверьте интернет и попробуйте снова.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="356"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="386"/>
         <source>Check the phone number.</source>
         <translation>Проверьте номер телефона.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="358"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="388"/>
         <source>The email address is wrong. Enter a different address.</source>
         <translation>Введённый адрес неверный. Введите другой адрес.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="360"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="390"/>
         <source>Enter your first and last name.</source>
         <translation>Введите имя и фамилию.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="362"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="392"/>
+        <source>Choose your date of birth.</source>
+        <translation>Укажите дату рождения.</translation>
+    </message>
+    <message>
+        <location filename="../src/auth/models/sessionservice.cpp" line="394"/>
         <source>There is no account with this email.</source>
         <translation>Нет аккаунта с этим email.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="363"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="395"/>
         <source>There is no account with this phone number.</source>
         <translation>Нет аккаунта с этим номером телефона.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="365"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="397"/>
         <source>This phone number already has an account.</source>
         <translation>У этого номера телефона уже есть аккаунт.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="367"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="399"/>
         <source>This email belongs to another account.</source>
         <translation>Этот email привязан к другому аккаунту.</translation>
     </message>
+    <message>
+        <location filename="../src/auth/models/sessionservice.cpp" line="401"/>
+        <source>You can&apos;t delete the email: it&apos;s the only way to sign in to your account.</source>
+        <translation>Email нельзя удалить: это единственный способ войти в аккаунт.</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../src/auth/models/sessionservice.cpp" line="369"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="403"/>
         <source>Wait %n second(s) before asking for a new code.</source>
         <translation>
             <numerusform>Подождите %n секунду, прежде чем запросить новый код.</numerusform>
@@ -436,7 +502,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/auth/models/sessionservice.cpp" line="371"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="405"/>
         <source>Too many codes. Try again in %n minute(s).</source>
         <translation>
             <numerusform>Слишком много кодов. Попробуйте снова через %n минуту.</numerusform>
@@ -445,32 +511,32 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="373"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="407"/>
         <source>Wrong code. Check it and try again.</source>
         <translation>Неверный код. Проверьте его и попробуйте снова.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="375"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="409"/>
         <source>The code has expired. Ask for a new one.</source>
         <translation>Срок действия кода истёк. Запросите новый.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="377"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="411"/>
         <source>Too many wrong attempts. Ask for a new code.</source>
         <translation>Слишком много неверных попыток. Запросите новый код.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="379"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="413"/>
         <source>Your session has ended. Sign in again.</source>
         <translation>Сеанс завершён. Войдите снова.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="381"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="415"/>
         <source>Sending codes isn&apos;t available yet.</source>
         <translation>Отправка кодов пока недоступна.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="382"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="416"/>
         <source>Something went wrong on the server. Try again later.</source>
         <translation>Что-то пошло не так на сервере. Попробуйте позже.</translation>
     </message>

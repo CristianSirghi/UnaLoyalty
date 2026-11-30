@@ -5,8 +5,11 @@ import UnaLoyalty
 
 // Datele personale, ca un singur formular: prenumele, numele, emailul, telefonul.
 // - Prenumele și numele se pot schimba.
-// - Emailul: dacă nu există, se scrie aici; „Save” trimite un cod pe el (pagina codului de la
-//   intrare) și, după cod, emailul e al contului. Dacă există, e doar de citit.
+// - Emailul se scrie sau se schimbă aici; „Save” trimite un cod pe adresa nouă (pagina codului
+//   de la intrare) și, după cod, emailul e al contului. Emailul vechi rămâne până la cod.
+//   Aceeași adresă cu alte majuscule sau cu spații nu e o schimbare.
+//   Câmpul golit + „Save” = ștergerea emailului, după dialogul de confirmare; la „Cancel”
+//   adresa revine în câmp. Serverul refuză (email_required) dacă contul n-are telefon.
 // - Telefonul e doar de citit: cu el se intră în cont.
 // „Save” salvează ce s-a schimbat (întâi numele, apoi emailul) și se întoarce în Profil.
 // Numele se schimbă doar în cont; cardurile din Back rămân pe numele cu care au fost făcute.
@@ -19,11 +22,18 @@ Page {
     property string errorText
     // Numele s-a salvat; urmează codul pentru email (după nameUpdated).
     property bool emailPending: false
+    // Numele s-a salvat; urmează ștergerea emailului (după nameUpdated).
+    property bool removePending: false
 
     readonly property bool hasEmail: SessionService.email !== ""
     readonly property bool nameChanged: firstName.text.trim() !== SessionService.firstName
                                         || lastName.text.trim() !== SessionService.lastName
-    readonly property bool emailEntered: !hasEmail && email.text.trim() !== ""
+    // O adresă nouă (sau prima): ce trebuie confirmat cu cod.
+    readonly property bool emailEntered: email.text.trim() !== ""
+                                         && email.text.trim().toLowerCase()
+                                            !== SessionService.email.toLowerCase()
+    // Câmpul golit: emailul contului se șterge.
+    readonly property bool emailCleared: hasEmail && email.text.trim() === ""
     // Adresa arată a email (verificarea din C++, aceeași regulă ca pe server).
     readonly property bool emailValid: SessionService.checkEmail(email.text) === ""
     readonly property bool nameComplete: firstName.text.trim() !== "" && lastName.text.trim() !== ""
@@ -32,8 +42,33 @@ Page {
 
     Component { id: codePage; CodePage {} }
 
+    AppDialog {
+        id: removeEmailDialog
+        title: qsTr("Delete email?")
+        text: qsTr("You'll only be able to sign in with your phone number.")
+        acceptText: qsTr("Delete email")
+        rejectText: qsTr("Cancel")
+        destructive: true
+        onAccepted: page.save()
+        onRejected: email.text = SessionService.email
+    }
+
+    readonly property bool hasChanges: page.nameChanged || page.emailEntered || page.emailCleared
+
     function submit() {
-        if (!page.nameComplete || !(page.nameChanged || page.emailEntered) || SessionService.busy)
+        if (!page.nameComplete || !page.hasChanges || SessionService.busy)
+            return
+        // Ștergerea emailului se confirmă întâi; „Delete email” face apoi save().
+        if (page.emailCleared) {
+            Qt.inputMethod.hide()
+            removeEmailDialog.open()
+            return
+        }
+        page.save()
+    }
+
+    function save() {
+        if (SessionService.busy)
             return
         // Adresă evident greșită: eroarea sub câmp, nimic nu pleacă la server.
         if (page.emailEntered && !page.emailValid) {
@@ -44,8 +79,11 @@ Page {
         page.emailError = ""
         page.errorText = ""
         page.emailPending = page.nameChanged && page.emailEntered
+        page.removePending = page.nameChanged && page.emailCleared
         if (page.nameChanged)
             SessionService.updateName(firstName.text, lastName.text)
+        else if (page.emailCleared)
+            SessionService.removeEmail()
         else
             SessionService.startAddEmail(email.text)
     }
@@ -64,9 +102,16 @@ Page {
             if (page.emailPending) {
                 page.emailPending = false
                 SessionService.startAddEmail(email.text)
+            } else if (page.removePending) {
+                page.removePending = false
+                SessionService.removeEmail()
             } else {
                 page.StackView.view.pop()
             }
+        }
+        // Emailul s-a șters: înapoi în Profil.
+        function onEmailRemoved() {
+            page.StackView.view.pop()
         }
         // Codul pentru email a plecat: după confirmare, pagina codului duce direct în Profil.
         function onCodeSent() {
@@ -75,12 +120,18 @@ Page {
         }
         function onRequestFailed(code, message) {
             page.emailPending = false
-            if (code === "name_invalid")
+            page.removePending = false
+            if (code === "name_invalid") {
                 page.nameError = message
-            else if (code === "email_invalid" || code === "email_taken")
+            } else if (code === "email_required") {
+                // Emailul nu se poate șterge: adresa revine în câmp, cu motivul sub ea.
+                email.text = SessionService.email
                 page.emailError = message
-            else
+            } else if (code === "email_invalid" || code === "email_taken") {
+                page.emailError = message
+            } else {
                 page.errorText = message
+            }
         }
     }
 
@@ -124,9 +175,9 @@ Page {
                 Layout.fillWidth: true
                 label: qsTr("Last name")
                 maximumLength: 64
-                enterKeyType: page.hasEmail ? Qt.EnterKeyDone : Qt.EnterKeyNext
+                enterKeyType: Qt.EnterKeyNext
                 onTextChanged: page.nameError = ""
-                onAccepted: page.hasEmail ? page.submit() : email.focusField()
+                onAccepted: email.focusField()
             }
 
             AppTextField {
@@ -134,9 +185,11 @@ Page {
                 Layout.fillWidth: true
                 label: qsTr("Email")
                 placeholderText: "name@example.com"
-                helperText: page.hasEmail ? qsTr("You can also sign in with this email.")
-                                          : qsTr("We'll send a code to confirm it.")
-                readOnly: page.hasEmail
+                // Câmpul golit (emailul se va șterge): fără text dedesubt.
+                helperText: page.emailCleared ? ""
+                            : page.hasEmail && !page.emailEntered
+                              ? qsTr("You can also sign in with this email.")
+                              : qsTr("We'll send a code to confirm it.")
                 maximumLength: 254
                 inputMethodHints: Qt.ImhEmailCharactersOnly | Qt.ImhNoAutoUppercase
                                   | Qt.ImhNoPredictiveText
@@ -173,7 +226,7 @@ Page {
                 Layout.fillWidth: true
                 text: qsTr("Save")
                 // Activ și cu un email greșit: apăsarea arată eroarea sub câmp (fără cerere).
-                enabled: page.nameComplete && (page.nameChanged || page.emailEntered)
+                enabled: page.nameComplete && page.hasChanges
                 busy: SessionService.busy
                 onClicked: page.submit()
             }

@@ -15,6 +15,8 @@
 //   Format.shortDateTime(d)   → "21.11, 13:45"  (pentru liste; anul doar dacă nu e cel curent)
 //   Format.initial("Etalonus") → "E"       (prima literă/cifră, pentru cercul localului)
 //   Format.phone("060000002") → "+373 60 000 002"   (număr din Moldova; altfel rămâne cum e)
+//   Format.longDate(d)        → "19 aprilie 1994"  (data nașterii: luna cu numele, după limbă)
+//   Format.monthName(4)       → "aprilie"          (luna 1–12, singură, ca în selectorul de dată)
 class Format : public QObject
 {
     Q_OBJECT
@@ -31,6 +33,8 @@ public:
     Q_INVOKABLE QString shortDateTime(const QDateTime &value) const;
     Q_INVOKABLE QString initial(const QString &name) const;
     Q_INVOKABLE QString phone(const QString &value) const;
+    Q_INVOKABLE QString longDate(const QDate &value) const;
+    Q_INVOKABLE QString monthName(int month) const;
     // Secunde rămase, ca pe un ceas: 42 → „0:42”, 75 → „1:15”.
     Q_INVOKABLE QString duration(int seconds) const;
 };

@@ -28,6 +28,10 @@ Page {
     AppFlickable {
         anchors.fill: parent
         contentHeight: content.implicitHeight + Theme.spaceXl
+        pullToRefresh: true
+        refreshing: allReceipts.refreshing
+        refreshTopMargin: page.SafeArea.margins.top
+        onRefreshRequested: allReceipts.refresh()
 
         ColumnLayout {
             id: content

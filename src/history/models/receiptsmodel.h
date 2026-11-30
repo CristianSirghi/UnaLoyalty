@@ -25,6 +25,8 @@ struct Receipt
 // limit: câte bonuri arată modelul (0 = toate); count e numărul arătat.
 // Rândurile au câmpurile serverId, receiptId, number, dateTime, total, paid, pointsEarned,
 // pointsSpent. Cât timp așteaptă răspunsul, loading e true.
+// refresh(): cere bonurile din nou fără să golească lista (pull to refresh); refreshing e
+// true până vine răspunsul, loading rămâne false.
 class ReceiptsModel : public QAbstractListModel
 {
     Q_OBJECT
@@ -34,6 +36,7 @@ class ReceiptsModel : public QAbstractListModel
     Q_PROPERTY(int limit READ limit WRITE setLimit NOTIFY limitChanged)
     Q_PROPERTY(int count READ count NOTIFY countChanged)
     Q_PROPERTY(bool loading READ loading NOTIFY loadingChanged)
+    Q_PROPERTY(bool refreshing READ refreshing NOTIFY refreshingChanged)
 
 public:
     enum Role {
@@ -56,6 +59,9 @@ public:
 
     int count() const;
     bool loading() const;
+    bool refreshing() const;
+
+    Q_INVOKABLE void refresh();
 
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
     QVariant data(const QModelIndex &index, int role) const override;
@@ -66,14 +72,18 @@ signals:
     void limitChanged();
     void countChanged();
     void loadingChanged();
+    void refreshingChanged();
 
 private:
     void load();
+    void request();
     void setReceipts(const QList<Receipt> &receipts);
     void setLoading(bool loading);
+    void setRefreshing(bool refreshing);
 
     QString m_barcode;
     int m_limit = 0;
     QList<Receipt> m_receipts;
     bool m_loading = false;
+    bool m_refreshing = false;
 };

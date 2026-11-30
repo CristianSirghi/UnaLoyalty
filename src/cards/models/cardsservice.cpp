@@ -44,12 +44,14 @@ CardsService::CardsService(QQmlEngine *engine, QObject *parent)
 
     // Alt cont, alte carduri: la intrare se cer din nou, la ieșire dispar.
     connect(session, &SessionService::signedInChanged, this, [this, session] {
-        if (session->signedIn())
+        m_signedIn = session->signedIn();
+        if (m_signedIn)
             loadCards();
         else
             m_cards->setCards({});
     });
-    if (session->signedIn())
+    m_signedIn = session->signedIn();
+    if (m_signedIn)
         loadCards();
 }
 
@@ -64,6 +66,28 @@ CardsModel *CardsService::cards() const
     return m_cards;
 }
 
+bool CardsService::refreshing() const
+{
+    return m_refreshing;
+}
+
+void CardsService::refresh()
+{
+    // O cerere deja în drum aduce oricum datele proaspete.
+    if (!m_signedIn || m_refreshing)
+        return;
+    setRefreshing(true);
+    loadCards();
+}
+
+void CardsService::setRefreshing(bool refreshing)
+{
+    if (m_refreshing == refreshing)
+        return;
+    m_refreshing = refreshing;
+    emit refreshingChanged();
+}
+
 void CardsService::loadCards()
 {
     // Cardurile persoanelor legate de cont; contul îl află serverul din token.
@@ -72,6 +96,7 @@ void CardsService::loadCards()
         [self = QPointer<CardsService>(this)](const ApiClient::Result &result) {
             if (!self)
                 return;
+            self->setRefreshing(false);
             if (!result.ok) {
                 qWarning() << "get_cards:" << result.error;
                 return;
