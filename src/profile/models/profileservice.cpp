@@ -14,11 +14,19 @@ namespace {
 
 // Cheia din QSettings unde stă limba aleasă de client.
 const auto kLanguageKey = QStringLiteral("language");
+// Cheia din QSettings unde stă tema aleasă de client.
+const auto kThemeKey = QStringLiteral("theme");
 
 // Limbile aplicației. Pentru orice altceva: engleza, limba textelor din cod.
 bool isSupported(const QString &language)
 {
     return language == u"ro" || language == u"ru" || language == u"en";
+}
+
+// Temele aplicației: "auto" urmează telefonul.
+bool isSupportedTheme(const QString &theme)
+{
+    return theme == u"auto" || theme == u"light" || theme == u"dark";
 }
 
 // Limba telefonului, redusă la una din cele trei.
@@ -54,6 +62,9 @@ ProfileService::ProfileService(QQmlEngine *engine, QObject *parent)
     const QString saved = QSettings().value(kLanguageKey).toString();
     m_language = isSupported(saved) ? saved : systemLanguage();
     applyLanguage();
+
+    const QString savedTheme = QSettings().value(kThemeKey).toString();
+    m_theme = isSupportedTheme(savedTheme) ? savedTheme : QStringLiteral("auto");
 
     // Numele și telefonul vin din contul în care s-a intrat (SessionService); se schimbă
     // la intrare, la ieșire și când vine get_account la pornire.
@@ -122,6 +133,21 @@ void ProfileService::setLanguage(const QString &language)
     QSettings().setValue(kLanguageKey, m_language);
     applyLanguage();
     emit languageChanged();
+}
+
+QString ProfileService::theme() const
+{
+    return m_theme;
+}
+
+void ProfileService::setTheme(const QString &theme)
+{
+    if (!isSupportedTheme(theme) || theme == m_theme)
+        return;
+
+    m_theme = theme;
+    QSettings().setValue(kThemeKey, m_theme);
+    emit themeChanged();
 }
 
 void ProfileService::applyLanguage()

@@ -1,11 +1,13 @@
 pragma Singleton
 import QtQuick
+import UnaLoyalty
 
 // Valorile generale ale aplicației. Ecranele și componentele iau culorile, fonturile
 // și spațiile doar de aici: o schimbare de culoare se face într-un singur loc.
 QtObject {
-    // "auto" urmează telefonul; "light" / "dark" îl ignoră.
-    property string mode: "auto"
+    // "auto" urmează telefonul; "light" / "dark" îl ignoră. O alege clientul în Profil
+    // și se ține minte în ProfileService.
+    readonly property string mode: ProfileService.theme
     readonly property bool dark: mode === "dark"
                                  || (mode === "auto"
                                      && Application.styleHints.colorScheme === Qt.ColorScheme.Dark)

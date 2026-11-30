@@ -10,7 +10,7 @@ class QQmlEngine;
 class QJSEngine;
 class SessionService;
 
-// Profilul clientului, pentru QML: ProfileService.name, .phone, .initials, .language.
+// Profilul clientului, pentru QML: ProfileService.name, .phone, .initials, .language, .theme.
 // Numele și telefonul sunt ale contului în care s-a intrat (SessionService, tabela
 // TLOY_ACCOUNTS): prenumele și numele separat, telefonul „+37360000002”. Fără cont sunt
 // goale. Telefonul se afișează prin Format.phone: „+373 60 000 002”.
@@ -19,6 +19,9 @@ class SessionService;
 // telefonului (altă limbă decât ro/ru → engleză); după ce clientul alege una în Profil,
 // se ține minte (QSettings) și schimbarea se vede pe loc. main.cpp cere serviciul
 // înainte de Main.qml, ca traducerea să fie pusă de la primul ecran.
+//
+// Și tema: "auto" (ca telefonul), "light" sau "dark". Implicit "auto"; aleasă în Profil,
+// se ține minte (QSettings). Theme.mode o citește de aici.
 class ProfileService : public QObject
 {
     Q_OBJECT
@@ -32,6 +35,7 @@ class ProfileService : public QObject
     // Pentru cercul cu inițiale: prima literă din prenume și din nume → „TL”.
     Q_PROPERTY(QString initials READ initials NOTIFY profileChanged)
     Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY languageChanged)
+    Q_PROPERTY(QString theme READ theme WRITE setTheme NOTIFY themeChanged)
 
 public:
     explicit ProfileService(QQmlEngine *engine, QObject *parent = nullptr);
@@ -47,8 +51,12 @@ public:
     QString language() const;
     void setLanguage(const QString &language);
 
+    QString theme() const;
+    void setTheme(const QString &theme);
+
 signals:
     void languageChanged();
+    void themeChanged();
     void profileChanged();
 
 private:
@@ -59,6 +67,7 @@ private:
     QPointer<QQmlEngine> m_engine;
     QTranslator m_translator;
     QString m_language;
+    QString m_theme;
     QString m_firstName;
     QString m_lastName;
     QString m_phone;

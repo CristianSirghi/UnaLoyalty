@@ -278,19 +278,39 @@
         <translation>Limba</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="205"/>
+        <location filename="../src/profile/ProfilePage.qml" line="207"/>
+        <source>Theme</source>
+        <translation>Tema</translation>
+    </message>
+    <message>
+        <location filename="../src/profile/ProfilePage.qml" line="215"/>
+        <source>System</source>
+        <translation>Automată</translation>
+    </message>
+    <message>
+        <location filename="../src/profile/ProfilePage.qml" line="216"/>
+        <source>Light</source>
+        <translation>Luminoasă</translation>
+    </message>
+    <message>
+        <location filename="../src/profile/ProfilePage.qml" line="217"/>
+        <source>Dark</source>
+        <translation>Întunecată</translation>
+    </message>
+    <message>
+        <location filename="../src/profile/ProfilePage.qml" line="243"/>
         <source>About the app</source>
         <translation>Despre aplicație</translation>
     </message>
     <message>
         <location filename="../src/profile/ProfilePage.qml" line="23"/>
-        <location filename="../src/profile/ProfilePage.qml" line="212"/>
+        <location filename="../src/profile/ProfilePage.qml" line="250"/>
         <source>Sign out</source>
         <translation>Ieși din cont</translation>
     </message>
     <message>
         <location filename="../src/profile/ProfilePage.qml" line="32"/>
-        <location filename="../src/profile/ProfilePage.qml" line="224"/>
+        <location filename="../src/profile/ProfilePage.qml" line="262"/>
         <source>Delete account</source>
         <translation>Șterge contul</translation>
     </message>

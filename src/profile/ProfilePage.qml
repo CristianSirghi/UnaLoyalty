@@ -4,8 +4,8 @@ import QtQuick.Layouts
 import UnaLoyalty
 
 // Profil: persoana (inițiale, nume, telefon; atinsă deschide datele personale), limba,
-// despre aplicație, ieșirea din cont și ștergerea contului. Datele și limba le ține
-// ProfileService (C++); ieșirea și ștergerea le face SessionService, iar Main.qml duce apoi
+// tema, despre aplicație, ieșirea din cont și ștergerea contului. Datele, limba și tema le
+// ține ProfileService (C++); ieșirea și ștergerea le face SessionService, iar Main.qml duce apoi
 // la prima pagină.
 Page {
     id: page
@@ -180,6 +180,44 @@ Page {
                         ]
                         currentValue: ProfileService.language
                         onOptionSelected: (value) => ProfileService.language = value
+                    }
+                }
+            }
+
+            // ---- Tema ----
+            Rectangle {
+                Layout.fillWidth: true
+                implicitHeight: themeColumn.implicitHeight + Theme.spaceL * 2
+                radius: Theme.radiusM
+                color: Theme.surface
+
+                ColumnLayout {
+                    id: themeColumn
+                    anchors {
+                        left: parent.left
+                        right: parent.right
+                        verticalCenter: parent.verticalCenter
+                        leftMargin: Theme.spaceXl
+                        rightMargin: Theme.spaceXl
+                    }
+                    spacing: Theme.spaceSPlus
+
+                    Text {
+                        Layout.fillWidth: true
+                        text: qsTr("Theme")
+                        color: Theme.textSecondary
+                        font.pixelSize: Theme.fontBody
+                    }
+                    // "System" = ca telefonul (Theme.mode "auto").
+                    AppSegmentedControl {
+                        Layout.fillWidth: true
+                        options: [
+                            { label: qsTr("System"), value: "auto" },
+                            { label: qsTr("Light"), value: "light" },
+                            { label: qsTr("Dark"), value: "dark" }
+                        ]
+                        currentValue: ProfileService.theme
+                        onOptionSelected: (value) => ProfileService.theme = value
                     }
                 }
             }

@@ -278,19 +278,39 @@
         <translation>Язык</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="205"/>
+        <location filename="../src/profile/ProfilePage.qml" line="207"/>
+        <source>Theme</source>
+        <translation>Тема</translation>
+    </message>
+    <message>
+        <location filename="../src/profile/ProfilePage.qml" line="215"/>
+        <source>System</source>
+        <translation>Системная</translation>
+    </message>
+    <message>
+        <location filename="../src/profile/ProfilePage.qml" line="216"/>
+        <source>Light</source>
+        <translation>Светлая</translation>
+    </message>
+    <message>
+        <location filename="../src/profile/ProfilePage.qml" line="217"/>
+        <source>Dark</source>
+        <translation>Тёмная</translation>
+    </message>
+    <message>
+        <location filename="../src/profile/ProfilePage.qml" line="243"/>
         <source>About the app</source>
         <translation>О приложении</translation>
     </message>
     <message>
         <location filename="../src/profile/ProfilePage.qml" line="23"/>
-        <location filename="../src/profile/ProfilePage.qml" line="212"/>
+        <location filename="../src/profile/ProfilePage.qml" line="250"/>
         <source>Sign out</source>
         <translation>Выйти из аккаунта</translation>
     </message>
     <message>
         <location filename="../src/profile/ProfilePage.qml" line="32"/>
-        <location filename="../src/profile/ProfilePage.qml" line="224"/>
+        <location filename="../src/profile/ProfilePage.qml" line="262"/>
         <source>Delete account</source>
         <translation>Удалить аккаунт</translation>
     </message>
