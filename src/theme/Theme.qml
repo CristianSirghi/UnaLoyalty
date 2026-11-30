@@ -27,7 +27,7 @@ QtObject {
     readonly property color danger:        dark ? "#E57373" : "#C62828"
     readonly property color dangerPressed: dark ? "#D35F5F" : "#A31F1F"
 
-    // Cardul din portofel: mereu alb, ca un card fizic (și QR-ul cere fond alb),
+    // Cardul din portofel: mereu alb, ca un card fizic (și codul de bare cere fond alb),
     // deci culorile lui nu se schimbă în tema întunecată.
     readonly property color cardSurface:       "#FFFFFF"
     readonly property color cardSurfaceMuted:  "#E9EDF2"   // butoane rotunde pe card

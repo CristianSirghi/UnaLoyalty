@@ -97,17 +97,17 @@
 <context>
     <name>CardCodePopup</name>
     <message>
-        <location filename="../src/cards/CardCodePopup.qml" line="82"/>
+        <location filename="../src/cards/CardCodePopup.qml" line="100"/>
         <source>Close</source>
         <translation>Închide</translation>
     </message>
     <message>
-        <location filename="../src/cards/CardCodePopup.qml" line="100"/>
-        <source>Card QR code, enlarged</source>
-        <translation>Codul QR al cardului, mărit</translation>
+        <location filename="../src/cards/CardCodePopup.qml" line="123"/>
+        <source>Card barcode, enlarged</source>
+        <translation>Codul de bare al cardului, mărit</translation>
     </message>
     <message>
-        <location filename="../src/cards/CardCodePopup.qml" line="114"/>
+        <location filename="../src/cards/CardCodePopup.qml" line="140"/>
         <source>The cashier scans the code or types it in.</source>
         <translation>Casierul scanează codul sau îl introduce de mână.</translation>
     </message>
@@ -597,12 +597,12 @@
         <translation>Mărește codul</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletCard.qml" line="86"/>
-        <source>Card QR code; tap to enlarge</source>
-        <translation>Codul QR al cardului; atinge ca să-l mărești</translation>
+        <location filename="../src/cards/WalletCard.qml" line="87"/>
+        <source>Card barcode; tap to enlarge</source>
+        <translation>Codul de bare al cardului; atinge ca să-l mărești</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletCard.qml" line="105"/>
+        <location filename="../src/cards/WalletCard.qml" line="109"/>
         <source>Tap the code to enlarge it at the till</source>
         <translation>Atinge codul ca să-l mărești la casă</translation>
     </message>
@@ -610,52 +610,52 @@
 <context>
     <name>WalletPage</name>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="17"/>
+        <location filename="../src/cards/WalletPage.qml" line="21"/>
         <source>My cards</source>
         <translation>Cardurile mele</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="106"/>
+        <location filename="../src/cards/WalletPage.qml" line="137"/>
         <source>new card</source>
         <translation>card nou</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="107"/>
+        <location filename="../src/cards/WalletPage.qml" line="138"/>
         <source>%1 of %2</source>
         <translation>%1 din %2</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="223"/>
+        <location filename="../src/cards/WalletPage.qml" line="254"/>
         <source>Available points</source>
         <translation>Puncte disponibile</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="232"/>
+        <location filename="../src/cards/WalletPage.qml" line="263"/>
         <source>Bonus on every receipt</source>
         <translation>Bonus la fiecare bon</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="236"/>
+        <location filename="../src/cards/WalletPage.qml" line="267"/>
         <source>Pay with points up to %1 of the receipt</source>
         <translation>Plătești cu puncte până la %1 din bon</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="255"/>
+        <location filename="../src/cards/WalletPage.qml" line="286"/>
         <source>Recent receipts</source>
         <translation>Ultimele bonuri</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="266"/>
+        <location filename="../src/cards/WalletPage.qml" line="297"/>
         <source>All</source>
         <translation>Toate</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="309"/>
+        <location filename="../src/cards/WalletPage.qml" line="340"/>
         <source>Have a card from another venue?</source>
         <translation>Ai un card de la alt local?</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="318"/>
+        <location filename="../src/cards/WalletPage.qml" line="349"/>
         <source>Add it here and keep them all in one place.</source>
         <translation>Îl adaugi aici și le ai pe toate într-un singur loc.</translation>
     </message>

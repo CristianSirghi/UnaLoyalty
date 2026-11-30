@@ -101,8 +101,8 @@ qt_add_qml_module(UnaLoyalty
         src/core/format.cpp
 
         # Componente C++
-        src/components/qrcode/appqrcode.h
-        src/components/qrcode/appqrcode.cpp
+        src/components/barcode/appbarcode.h
+        src/components/barcode/appbarcode.cpp
 
         # Carduri
         src/cards/models/cardsmodel.h
@@ -135,18 +135,11 @@ target_include_directories(UnaLoyalty PRIVATE src)
 # fișierului, deci fiecare folder de felul ăsta se adaugă aici.
 target_include_directories(UnaLoyalty PRIVATE
     src/core
-    src/components/qrcode
+    src/components/barcode
     src/cards/models
     src/history/models
     src/profile/models
     src/auth/models
-)
-
-# Biblioteci externe, aduse ca fișiere sursă (vezi docs/SCOP.md, „Biblioteci externe”).
-# QR Code generator de Project Nayuki, MIT: calculează pătrățelele codului QR.
-target_sources(UnaLoyalty PRIVATE
-    src/3rdparty/qrcodegen/qrcodegen.hpp
-    src/3rdparty/qrcodegen/qrcodegen.cpp
 )
 
 # Traduceri: i18n/unaloyalty_ro.ts și _ru.ts (plus _en.ts, doar pentru formele de plural).

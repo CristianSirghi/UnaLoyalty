@@ -7,7 +7,7 @@ import UnaLoyalty
 
 // Ecranul principal, „Cardurile mele”: portofelul.
 //  - sus, o bandă în culoarea localului cu cardurile, derulabile stânga/dreapta;
-//    fiecare card are codul QR gata de scanat (zero atingeri până la cod);
+//    fiecare card are codul de bare gata de scanat (zero atingeri până la cod);
 //    ultimul din șir e „+ Adaugă un card”;
 //  - sub bandă, plăcile cu punctele și regulile cardului ales;
 //  - apoi ultimele bonuri ale cardului ales (sau un desen, dacă nu are).
@@ -42,7 +42,7 @@ Page {
                                                : cardRepeater.itemAt(currentIndex) as WalletCard
     readonly property color accent: selectedCard ? selectedCard.brandColor : Theme.primary
 
-    // Codul mărit pe tot ecranul (atingerea QR-ului de pe card).
+    // Codul mărit pe tot ecranul (atingerea codului de pe card).
     CardCodePopup {
         id: codePopup
     }

@@ -4,7 +4,7 @@ import QtQuick.Effects
 import QtQuick.Layouts
 import UnaLoyalty
 
-// Un card din portofel: localul, codul QR (gata de scanat la casă) și codul întreg.
+// Un card din portofel: localul și codul de bare EAN-13 (gata de scanat la casă).
 // Câmpurile vin din rândul modelului (CardsModel), după nume.
 Item {
     id: card
@@ -17,7 +17,7 @@ Item {
     required property real bonusPercent
     required property real maxPayPercent
 
-    // Clientul vrea codul mărit (atinge QR-ul sau iconița de mărire).
+    // Clientul vrea codul mărit (atinge codul de bare sau iconița de mărire).
     signal showCodeRequested()
 
     implicitWidth: 300
@@ -78,23 +78,26 @@ Item {
             }
         }
 
-        // Codul QR: crește odată cu cardul (cam jumătate din lățime, cel mult 220 px);
-        // atingerea îl mărește pe tot ecranul.
+        // Codul de bare EAN-13, cu cifrele sub bare: cam 70% din lățimea cardului (cel
+        // mult 300 px, pe tabletă), înalt cât o treime din lățime; atingerea îl mărește.
         AbstractButton {
             Layout.alignment: Qt.AlignHCenter
-            implicitWidth: Math.round(Math.min(card.width * 0.55, 220))
-            implicitHeight: implicitWidth
-            Accessible.name: qsTr("Card QR code; tap to enlarge")
+            Layout.preferredWidth: Math.round(Math.min(content.width * 0.7, 300))
+            implicitHeight: Math.round(width * 0.36)
+            Accessible.name: qsTr("Card barcode; tap to enlarge")
             onClicked: card.showCodeRequested()
 
-            contentItem: AppQrCode {
+            contentItem: AppBarcode {
+                id: barcodeImage
                 text: card.barcode
             }
             background: null
         }
 
+        // Doar dacă codul nu e un EAN-13 corect (nu se poate desena): codul ca text.
         Text {
             Layout.alignment: Qt.AlignHCenter
+            visible: !barcodeImage.valid
             text: card.barcode
             color: Theme.cardText
             font.pixelSize: Theme.fontBody
