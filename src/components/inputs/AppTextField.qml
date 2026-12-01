@@ -84,6 +84,19 @@ ColumnLayout {
                 activeFocusOnPress: !control.readOnly
                 EnterKey.type: control.enterKeyType
                 onAccepted: control.accepted()
+                // Pe Android, „Next” de pe tastatură nu ajunge ca Enter: Qt îl transformă în Tab
+                // (QtInputConnection.sendKeyEvent), deci onAccepted nu venea și Tab muta singur
+                // focusul la următorul element (după „Nume” era butonul datei: tastatura se
+                // închidea și rolele nu urcau). Pentru un câmp cu Next, Tab-ul e „accepted”:
+                // pagina decide unde merge.
+                Keys.onTabPressed: (event) => {
+                    if (control.enterKeyType === Qt.EnterKeyNext) {
+                        control.accepted()
+                        event.accepted = true
+                    } else {
+                        event.accepted = false
+                    }
+                }
 
                 Text {
                     anchors.fill: parent
