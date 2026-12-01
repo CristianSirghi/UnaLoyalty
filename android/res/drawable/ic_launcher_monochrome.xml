@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Varianta într-o singură culoare (Android 13+, iconițe tematice): Android ia doar
+     transparența și o colorează în tema telefonului. Banda și cipul sunt găuri în card
+     (evenOdd), ca să se vadă și fără culori. Din cardul din spate e decupat conturul
+     cardului din față (rotit invers cu 10°), altfel banda decupată ar lăsa să se vadă
+     cardul din spate și n-ar mai ieși în evidență. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="12.6" android:translateY="14.43"
+        android:scaleX="0.080859" android:scaleY="0.080859">
+        <group android:rotation="-10" android:pivotX="470" android:pivotY="435">
+            <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.45" android:fillType="evenOdd"
+                android:pathData="M290,290h360a40,40 0,0 1,40 40v210a40,40 0,0 1,-40 40h-360a40,40 0,0 1,-40 -40v-210a40,40 0,0 1,40 -40z M378.1,403.6L732.6,466.1A40,40 0,0 1,765.0,512.4L728.6,719.2A40,40 0,0 1,682.2,751.7L327.7,689.2A40,40 0,0 1,295.3,642.8L331.7,436.0A40,40 0,0 1,378.1,403.6z"/>
+        </group>
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+            android:pathData="M374,420h360a40,40 0,0 1,40 40v210a40,40 0,0 1,-40 40h-360a40,40 0,0 1,-40 -40v-210a40,40 0,0 1,40 -40z M334,478h440v58h-440z M394,582h50a12,12 0,0 1,12 12v32a12,12 0,0 1,-12 12h-50a12,12 0,0 1,-12 -12v-32a12,12 0,0 1,12 -12z"/>
+    </group>
+</vector>

@@ -21,18 +21,18 @@ Window {
            ? Qt.Window | Qt.ExpandedClientAreaHint
            : Qt.Window
 
-    // Iconițele barelor telefonului: albe peste banda colorată a portofelului și în
-    // tema întunecată, închise pe fondul deschis al celorlalte pagini.
+    // Iconițele barelor telefonului: albe peste splash, peste banda colorată a
+    // portofelului și în tema întunecată, închise pe fondul deschis al celorlalte pagini.
     Binding {
         target: SystemBars
         property: "lightStatusBarIcons"
-        value: Theme.dark || (SessionService.signedIn && nav.currentIndex === 0
-                              && cardsStack.depth === 1)
+        value: splashLoader.active || Theme.dark
+               || (SessionService.signedIn && nav.currentIndex === 0 && cardsStack.depth === 1)
     }
     Binding {
         target: SystemBars
         property: "lightNavigationBarIcons"
-        value: Theme.dark
+        value: splashLoader.active || Theme.dark
     }
 
     // Butonul „înapoi” al telefonului închide fereastra. Întâi ne întoarcem o pagină în
@@ -147,5 +147,17 @@ Window {
         }
         visible: !SessionService.signedIn
         initialItem: welcomePage
+    }
+
+    // Splash-ul de la pornire, peste tot (și sub barele sistemului). Paginile de mai sus
+    // se încarcă în spatele lui; după animație se scoate singur.
+    Loader {
+        id: splashLoader
+        anchors.fill: parent
+        sourceComponent: SplashScreen {}
+    }
+    Connections {
+        target: splashLoader.item
+        function onFinished() { splashLoader.active = false }
     }
 }

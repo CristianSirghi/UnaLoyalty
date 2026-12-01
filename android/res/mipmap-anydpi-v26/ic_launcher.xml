@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Iconița aplicației: fond + desen separate, ca Android să le poată decupa în forma
+     telefonului (cerc, pătrat rotunjit...) și să le miște puțin în animațiile lui.
+     „monochrome” e varianta pe care Android 13+ o colorează singur la iconițele tematice. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background"/>
+    <foreground android:drawable="@drawable/ic_launcher_foreground"/>
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome"/>
+</adaptive-icon>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ arată singur un splash la pornire, cu iconița aplicației în mijloc.
+         Îl lăsăm doar albastru plin, fără iconiță: cardul apare abia în animația din
+         QML (src/splash/SplashScreen.qml), care pornește de pe același albastru. -->
+    <style name="AppTheme" parent="android:Theme.DeviceDefault.DayNight">
+        <item name="android:windowBackground">@color/splash_background</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+    </style>
+</resources>

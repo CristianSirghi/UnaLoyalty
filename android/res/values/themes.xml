@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema activității (AndroidManifest.xml). Părintele e cel pe care l-ar pune Qt
+         singur (Holo.Light sub Android 11, DeviceDefault.DayNight de la 11 în sus, vezi
+         values-v30); schimbăm doar fondul ferestrei: albastru, nu alb/negru, cât se
+         încarcă Qt, ca pornirea să se lege de splash-ul din QML. -->
+    <style name="AppTheme" parent="android:Theme.Holo.Light">
+        <item name="android:windowBackground">@color/splash_background</item>
+    </style>
+</resources>

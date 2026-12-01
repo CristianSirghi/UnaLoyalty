@@ -43,6 +43,9 @@ qt_add_qml_module(UnaLoyalty
         # Tema
         src/theme/Theme.qml
 
+        # Splash-ul de la pornire
+        src/splash/SplashScreen.qml
+
         # Componente (refolosibile; numele încep cu App)
         src/components/icons/AppIcon.qml
         src/components/buttons/AppButton.qml
@@ -162,6 +165,8 @@ set_target_properties(UnaLoyalty PROPERTIES
 set_target_properties(UnaLoyalty PROPERTIES
     QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android"
     QT_ANDROID_APP_NAME "UnaLoyalty"
+    # Iconița adaptivă din android/res/mipmap-anydpi-v26 (fond + desen + monocrom).
+    QT_ANDROID_APP_ICON "@mipmap/ic_launcher"
     # versionName = versiunea din project() de sus; versionCode crește cu 1 la fiecare
     # publicare în Google Play.
     QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}"

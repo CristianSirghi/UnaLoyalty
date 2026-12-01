@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Albastrul aplicației (Theme.primary pe tema deschisă). Fondul ferestrei cât
+         pornește aplicația; splash-ul din QML (src/splash/SplashScreen.qml) pornește de
+         pe aceeași culoare (Theme.splashBackground), ca trecerea să nu se vadă. -->
+    <color name="splash_background">#516894</color>
+</resources>

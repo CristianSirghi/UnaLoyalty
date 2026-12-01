@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 11+: aceeași temă ca values/themes.xml, cu părintele pe care îl pune Qt
+         de la Android 11 în sus. -->
+    <style name="AppTheme" parent="android:Theme.DeviceDefault.DayNight">
+        <item name="android:windowBackground">@color/splash_background</item>
+    </style>
+</resources>

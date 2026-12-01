@@ -47,6 +47,28 @@ QtObject {
     // Umbra plăcilor (cardul, plăcile cu puncte)
     readonly property color shadow: dark ? Qt.rgba(0, 0, 0, 0.45) : Qt.rgba(0.06, 0.09, 0.16, 0.16)
 
+    // Splash-ul de la pornire și iconița aplicației: aceleași culori în ambele teme.
+    // splashBackground e și în android/res/values/colors.xml (fondul de la pornire al
+    // sistemului): dacă se schimbă, se schimbă în ambele locuri.
+    readonly property color splashBackground:    "#516894"
+    readonly property color splashGradientTop:   "#7A9BDD"
+    readonly property color splashGradientBottom: "#2F3F66"
+    readonly property color splashText:          "#FFFFFF"
+    // Cardul din față: alb spre albastru foarte deschis, banda, cipul, rândul de text
+    readonly property color splashCardTop:       "#FFFFFF"
+    readonly property color splashCardBottom:    "#E3EAF6"
+    readonly property color splashCardStripe:    "#3E5378"
+    readonly property color splashChipLight:     "#FFD46E"
+    readonly property color splashChipDark:      "#F0A325"
+    readonly property color splashCardLine:      "#C9D3E3"
+    // Spatele cardului (se vede la începutul răsturnării)
+    readonly property color splashCardRearTop:    "#6A84B8"
+    readonly property color splashCardRearBottom: "#3E5378"
+    readonly property color splashCardRearStripe: "#1E2742"
+    // Cardul din spate: alb transparent
+    readonly property color splashCardBehind:    Qt.rgba(1, 1, 1, 0.38)
+    readonly property color splashShadow:        Qt.rgba(0.08, 0.11, 0.2, 0.35)
+
     // Fonturi (px), de la mare la mic
     readonly property int fontTitle: 28          // valori mari (punctele de pe placă)
     readonly property int fontHeadingLarge: 24   // titlul portofelului, pe bandă

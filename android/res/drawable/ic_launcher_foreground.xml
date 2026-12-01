@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Desenul iconiței: cardul tău alb în față (bandă, cip, rând de text) și încă un card
+     transparent, înclinat, în spate. Coordonatele sunt pe o grilă de 1024, scalată în
+     pătratul vizibil de 72dp (18..90 din 108) și mărită cu 15% în jurul mijlocului
+     desenului, ca să nu pară mic lângă alte iconițe. Totul stă tot în cercul sigur de
+     66dp (cel mai departe colț: ~29dp de centru), deci nu se taie în nicio formă.
+     Aceeași scară e în ic_launcher_monochrome.xml. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="12.6" android:translateY="14.43"
+        android:scaleX="0.080859" android:scaleY="0.080859">
+
+        <!-- Cardul din spate -->
+        <group android:rotation="-10" android:pivotX="470" android:pivotY="435">
+            <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.38"
+                android:pathData="M290,290h360a40,40 0,0 1,40 40v210a40,40 0,0 1,-40 40h-360a40,40 0,0 1,-40 -40v-210a40,40 0,0 1,40 -40z"/>
+        </group>
+
+        <!-- Umbra cardului din față -->
+        <path android:fillColor="#FF141C33" android:fillAlpha="0.12"
+            android:pathData="M370,446h368a44,44 0,0 1,44 44v206a44,44 0,0 1,-44 44h-368a44,44 0,0 1,-44 -44v-206a44,44 0,0 1,44 -44z"/>
+        <path android:fillColor="#FF141C33" android:fillAlpha="0.16"
+            android:pathData="M374,434h360a40,40 0,0 1,40 40v210a40,40 0,0 1,-40 40h-360a40,40 0,0 1,-40 -40v-210a40,40 0,0 1,40 -40z"/>
+
+        <!-- Cardul din față -->
+        <path android:pathData="M374,420h360a40,40 0,0 1,40 40v210a40,40 0,0 1,-40 40h-360a40,40 0,0 1,-40 -40v-210a40,40 0,0 1,40 -40z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear"
+                    android:startX="0" android:startY="420"
+                    android:endX="0" android:endY="710">
+                    <item android:offset="0" android:color="#FFFFFFFF"/>
+                    <item android:offset="1" android:color="#FFE3EAF6"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Banda magnetică -->
+        <path android:fillColor="#FF3E5378"
+            android:pathData="M334,478h440v58h-440z"/>
+
+        <!-- Cipul -->
+        <path android:pathData="M394,582h50a12,12 0,0 1,12 12v32a12,12 0,0 1,-12 12h-50a12,12 0,0 1,-12 -12v-32a12,12 0,0 1,12 -12z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear"
+                    android:startX="382" android:startY="582"
+                    android:endX="456" android:endY="638">
+                    <item android:offset="0" android:color="#FFFFD46E"/>
+                    <item android:offset="1" android:color="#FFF0A325"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Rândul de text de pe card -->
+        <path android:fillColor="#FFC9D3E3"
+            android:pathData="M611,650h106a11,11 0,0 1,0 22h-106a11,11 0,0 1,0 -22z"/>
+    </group>
+</vector>
