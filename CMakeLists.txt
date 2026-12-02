@@ -96,6 +96,8 @@ qt_add_qml_module(UnaLoyalty
         src/core/apiclient.h
         src/core/apiclient.cpp
         src/core/serverconfig.h
+        src/core/localcache.h
+        src/core/localcache.cpp
         src/core/screenbrightness.h
         src/core/screenbrightness.cpp
         src/core/systembars.h

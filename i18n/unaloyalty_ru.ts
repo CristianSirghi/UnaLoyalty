@@ -463,57 +463,57 @@
 <context>
     <name>SessionService</name>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="384"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="390"/>
         <source>No connection to the server. Check the internet and try again.</source>
         <translation>Нет связи с сервером. Проверьте интернет и попробуйте снова.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="386"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="392"/>
         <source>Check the phone number.</source>
         <translation>Проверьте номер телефона.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="388"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="394"/>
         <source>The email address is wrong. Enter a different address.</source>
         <translation>Введённый адрес неверный. Введите другой адрес.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="390"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="396"/>
         <source>Enter your first and last name.</source>
         <translation>Введите имя и фамилию.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="392"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="398"/>
         <source>Choose your date of birth.</source>
         <translation>Укажите дату рождения.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="394"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="400"/>
         <source>There is no account with this email.</source>
         <translation>Нет аккаунта с этим email.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="395"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="401"/>
         <source>There is no account with this phone number.</source>
         <translation>Нет аккаунта с этим номером телефона.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="397"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="403"/>
         <source>This phone number already has an account.</source>
         <translation>У этого номера телефона уже есть аккаунт.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="399"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="405"/>
         <source>This email belongs to another account.</source>
         <translation>Этот email привязан к другому аккаунту.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="401"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="407"/>
         <source>You can&apos;t delete the email: it&apos;s the only way to sign in to your account.</source>
         <translation>Email нельзя удалить: это единственный способ войти в аккаунт.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/auth/models/sessionservice.cpp" line="403"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="409"/>
         <source>Wait %n second(s) before asking for a new code.</source>
         <translation>
             <numerusform>Подождите %n секунду, прежде чем запросить новый код.</numerusform>
@@ -522,7 +522,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/auth/models/sessionservice.cpp" line="405"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="411"/>
         <source>Too many codes. Try again in %n minute(s).</source>
         <translation>
             <numerusform>Слишком много кодов. Попробуйте снова через %n минуту.</numerusform>
@@ -531,32 +531,32 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="407"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="413"/>
         <source>Wrong code. Check it and try again.</source>
         <translation>Неверный код. Проверьте его и попробуйте снова.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="409"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="415"/>
         <source>The code has expired. Ask for a new one.</source>
         <translation>Срок действия кода истёк. Запросите новый.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="411"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="417"/>
         <source>Too many wrong attempts. Ask for a new code.</source>
         <translation>Слишком много неверных попыток. Запросите новый код.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="413"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="419"/>
         <source>Your session has ended. Sign in again.</source>
         <translation>Сеанс завершён. Войдите снова.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="415"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="421"/>
         <source>Sending codes isn&apos;t available yet.</source>
         <translation>Отправка кодов пока недоступна.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="416"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="422"/>
         <source>Something went wrong on the server. Try again later.</source>
         <translation>Что-то пошло не так на сервере. Попробуйте позже.</translation>
     </message>
@@ -650,32 +650,37 @@
         <translation>Доступно баллов</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="263"/>
+        <location filename="../src/cards/WalletPage.qml" line="258"/>
+        <source>Updated %1</source>
+        <translation>Обновлено %1</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/WalletPage.qml" line="267"/>
         <source>Bonus on every receipt</source>
         <translation>Бонус с каждого чека</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="267"/>
+        <location filename="../src/cards/WalletPage.qml" line="271"/>
         <source>Pay with points up to %1 of the receipt</source>
         <translation>Оплата баллами до %1 от чека</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="286"/>
+        <location filename="../src/cards/WalletPage.qml" line="290"/>
         <source>Recent receipts</source>
         <translation>Последние чеки</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="297"/>
+        <location filename="../src/cards/WalletPage.qml" line="301"/>
         <source>All</source>
         <translation>Все</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="340"/>
+        <location filename="../src/cards/WalletPage.qml" line="344"/>
         <source>Have a card from another venue?</source>
         <translation>Есть карта другого заведения?</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="349"/>
+        <location filename="../src/cards/WalletPage.qml" line="353"/>
         <source>Add it here and keep them all in one place.</source>
         <translation>Добавьте её сюда — и все карты будут в одном месте.</translation>
     </message>

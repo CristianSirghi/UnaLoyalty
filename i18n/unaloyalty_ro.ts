@@ -463,57 +463,57 @@
 <context>
     <name>SessionService</name>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="384"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="390"/>
         <source>No connection to the server. Check the internet and try again.</source>
         <translation>Nu există legătură cu serverul. Verifică internetul și încearcă din nou.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="386"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="392"/>
         <source>Check the phone number.</source>
         <translation>Verifică numărul de telefon.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="388"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="394"/>
         <source>The email address is wrong. Enter a different address.</source>
         <translation>Adresa introdusă este greșită. Introduceți o altă adresă.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="390"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="396"/>
         <source>Enter your first and last name.</source>
         <translation>Scrie prenumele și numele.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="392"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="398"/>
         <source>Choose your date of birth.</source>
         <translation>Alege data nașterii.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="394"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="400"/>
         <source>There is no account with this email.</source>
         <translation>Nu există cont cu acest email.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="395"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="401"/>
         <source>There is no account with this phone number.</source>
         <translation>Nu există cont cu acest număr de telefon.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="397"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="403"/>
         <source>This phone number already has an account.</source>
         <translation>Acest număr de telefon are deja un cont.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="399"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="405"/>
         <source>This email belongs to another account.</source>
         <translation>Acest email e la alt cont.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="401"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="407"/>
         <source>You can&apos;t delete the email: it&apos;s the only way to sign in to your account.</source>
         <translation>Emailul nu se poate șterge: e singura cale de intrare în cont.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/auth/models/sessionservice.cpp" line="403"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="409"/>
         <source>Wait %n second(s) before asking for a new code.</source>
         <translation>
             <numerusform>Așteaptă %n secundă până ceri un cod nou.</numerusform>
@@ -522,7 +522,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/auth/models/sessionservice.cpp" line="405"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="411"/>
         <source>Too many codes. Try again in %n minute(s).</source>
         <translation>
             <numerusform>Prea multe coduri. Încearcă din nou peste %n minut.</numerusform>
@@ -531,32 +531,32 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="407"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="413"/>
         <source>Wrong code. Check it and try again.</source>
         <translation>Cod greșit. Verifică-l și încearcă din nou.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="409"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="415"/>
         <source>The code has expired. Ask for a new one.</source>
         <translation>Codul a expirat. Cere unul nou.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="411"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="417"/>
         <source>Too many wrong attempts. Ask for a new code.</source>
         <translation>Prea multe încercări greșite. Cere un cod nou.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="413"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="419"/>
         <source>Your session has ended. Sign in again.</source>
         <translation>Sesiunea s-a încheiat. Intră din nou în cont.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="415"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="421"/>
         <source>Sending codes isn&apos;t available yet.</source>
         <translation>Trimiterea codurilor nu e încă disponibilă.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="416"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="422"/>
         <source>Something went wrong on the server. Try again later.</source>
         <translation>Ceva n-a mers pe server. Încearcă mai târziu.</translation>
     </message>
@@ -650,32 +650,37 @@
         <translation>Puncte disponibile</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="263"/>
+        <location filename="../src/cards/WalletPage.qml" line="258"/>
+        <source>Updated %1</source>
+        <translation>Actualizat %1</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/WalletPage.qml" line="267"/>
         <source>Bonus on every receipt</source>
         <translation>Bonus la fiecare bon</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="267"/>
+        <location filename="../src/cards/WalletPage.qml" line="271"/>
         <source>Pay with points up to %1 of the receipt</source>
         <translation>Plătești cu puncte până la %1 din bon</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="286"/>
+        <location filename="../src/cards/WalletPage.qml" line="290"/>
         <source>Recent receipts</source>
         <translation>Ultimele bonuri</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="297"/>
+        <location filename="../src/cards/WalletPage.qml" line="301"/>
         <source>All</source>
         <translation>Toate</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="340"/>
+        <location filename="../src/cards/WalletPage.qml" line="344"/>
         <source>Have a card from another venue?</source>
         <translation>Ai un card de la alt local?</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="349"/>
+        <location filename="../src/cards/WalletPage.qml" line="353"/>
         <source>Add it here and keep them all in one place.</source>
         <translation>Îl adaugi aici și le ai pe toate într-un singur loc.</translation>
     </message>

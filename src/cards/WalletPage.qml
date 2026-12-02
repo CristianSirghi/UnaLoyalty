@@ -253,6 +253,10 @@ Page {
                         Layout.preferredWidth: 1
                         label: qsTr("Available points")
                         value: page.selectedCard ? Format.points(page.selectedCard.points) : ""
+                        // Fără internet, punctele sunt cele păstrate pe telefon: de când sunt.
+                        note: CardsService.stale
+                              ? qsTr("Updated %1").arg(Format.shortDateTime(CardsService.updatedAt))
+                              : ""
                     }
                     WalletStatTile {
                         Layout.fillWidth: true

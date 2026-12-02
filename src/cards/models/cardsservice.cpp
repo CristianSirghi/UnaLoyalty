@@ -2,6 +2,7 @@
 
 #include "auth/models/sessionservice.h"
 #include "core/apiclient.h"
+#include "core/localcache.h"
 
 #include <QDebug>
 #include <QJsonArray>
@@ -13,6 +14,9 @@ namespace {
 
 // Culoarea cardului când serverul nu trimite una validă (Theme.primary din tema deschisă).
 const QColor kDefaultBrandColor(0x51, 0x68, 0x94);
+
+// Numele sub care stă răspunsul get_cards în LocalCache.
+const auto kCacheName = QStringLiteral("cards");
 
 // Un card din răspunsul get_cards (docs/SCOP.md, „Serverul de test”).
 Card cardFromJson(const QJsonObject &json)
@@ -30,6 +34,15 @@ Card cardFromJson(const QJsonObject &json)
     return card;
 }
 
+// Lista din răspunsul get_cards, venit acum de la server sau păstrat pe telefon.
+QList<Card> cardsFromJson(const QJsonArray &rows)
+{
+    QList<Card> cards;
+    for (const QJsonValue &row : rows)
+        cards.append(cardFromJson(row.toObject()));
+    return cards;
+}
+
 } // namespace
 
 CardsService::CardsService(QQmlEngine *engine, QObject *parent)
@@ -45,14 +58,22 @@ CardsService::CardsService(QQmlEngine *engine, QObject *parent)
     // Alt cont, alte carduri: la intrare se cer din nou, la ieșire dispar.
     connect(session, &SessionService::signedInChanged, this, [this, session] {
         m_signedIn = session->signedIn();
-        if (m_signedIn)
+        if (m_signedIn) {
             loadCards();
-        else
-            m_cards->setCards({});
+            return;
+        }
+        // Cele de pe telefon le șterge SessionService. Un răspuns încă pe drum e ignorat
+        // (loadCards), deci rotița se oprește aici.
+        m_cards->setCards({});
+        setRefreshing(false);
+        setStale(false);
+        setUpdatedAt({});
     });
     m_signedIn = session->signedIn();
-    if (m_signedIn)
+    if (m_signedIn) {
+        showSavedCards();
         loadCards();
+    }
 }
 
 CardsService *CardsService::create(QQmlEngine *qmlEngine, QJSEngine *jsEngine)
@@ -69,6 +90,16 @@ CardsModel *CardsService::cards() const
 bool CardsService::refreshing() const
 {
     return m_refreshing;
+}
+
+bool CardsService::stale() const
+{
+    return m_stale;
+}
+
+QDateTime CardsService::updatedAt() const
+{
+    return m_updatedAt;
 }
 
 void CardsService::refresh()
@@ -88,23 +119,54 @@ void CardsService::setRefreshing(bool refreshing)
     emit refreshingChanged();
 }
 
+void CardsService::setStale(bool stale)
+{
+    if (m_stale == stale)
+        return;
+    m_stale = stale;
+    emit staleChanged();
+}
+
+void CardsService::setUpdatedAt(const QDateTime &updatedAt)
+{
+    if (m_updatedAt == updatedAt)
+        return;
+    m_updatedAt = updatedAt;
+    emit updatedAtChanged();
+}
+
+// La pornire: cardurile de data trecută, până răspunde serverul.
+void CardsService::showSavedCards()
+{
+    const LocalCache::Entry saved = LocalCache::load(kCacheName);
+    if (!saved.isValid())
+        return;
+    m_cards->setCards(cardsFromJson(saved.data.toArray()));
+    setUpdatedAt(saved.savedAt);
+}
+
 void CardsService::loadCards()
 {
     // Cardurile persoanelor legate de cont; contul îl află serverul din token.
+    const QString token = ApiClient::instance()->token();
     ApiClient::instance()->command(
         QStringLiteral("get_cards"), {},
-        [self = QPointer<CardsService>(this)](const ApiClient::Result &result) {
-            if (!self)
+        [self = QPointer<CardsService>(this), token](const ApiClient::Result &result) {
+            // Între timp s-a ieșit din cont (sau s-a intrat în altul): răspunsul ăsta e al
+            // contului vechi și nu are ce căuta nici în listă, nici pe telefon.
+            if (!self || ApiClient::instance()->token() != token)
                 return;
             self->setRefreshing(false);
-            if (!result.ok) {
+            // Un răspuns bun e mereu o listă (goală, dacă nu are carduri). Altceva nu
+            // înlocuiește cardurile pe care le avem.
+            if (!result.ok || !result.data.isArray()) {
                 qWarning() << "get_cards:" << result.error;
+                self->setStale(true);
                 return;
             }
-            QList<Card> cards;
-            const QJsonArray rows = result.data.toArray();
-            for (const QJsonValue &row : rows)
-                cards.append(cardFromJson(row.toObject()));
-            self->m_cards->setCards(cards);
+            self->m_cards->setCards(cardsFromJson(result.data.toArray()));
+            self->setUpdatedAt(QDateTime::currentDateTime());
+            self->setStale(false);
+            LocalCache::save(kCacheName, result.data);
         });
 }

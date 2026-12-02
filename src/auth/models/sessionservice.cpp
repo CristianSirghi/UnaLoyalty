@@ -1,6 +1,7 @@
 #include "sessionservice.h"
 
 #include "core/apiclient.h"
+#include "core/localcache.h"
 
 #include <QDebug>
 #include <QJsonObject>
@@ -357,6 +358,8 @@ void SessionService::clearSession()
     m_token.clear();
     QSettings().remove(kTokenKey);
     ApiClient::instance()->setToken(QString());
+    // Ce s-a păstrat pe telefon pentru contul ăsta: următorul om care intră nu-l vede.
+    LocalCache::clear();
     setAccount(QJsonObject());
     emit signedInChanged();
 }
