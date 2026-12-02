@@ -4,6 +4,7 @@
 
 #include <QDebug>
 #include <QJsonObject>
+#include <QLocale>
 #include <QPointer>
 #include <QRegularExpression>
 #include <QSettings>
@@ -138,6 +139,8 @@ void SessionService::requestCode()
         {QStringLiteral("channel"), m_channel},
         {QStringLiteral("target"), m_target},
         {QStringLiteral("purpose"), purpose},
+        // Limba mesajului cu codul: cea a aplicației („ro”, „ru”, „en”; ProfileService).
+        {QStringLiteral("lang"), QLocale().name().left(2)},
     };
     if (m_force)
         params.insert(QStringLiteral("force"), QStringLiteral("1"));
