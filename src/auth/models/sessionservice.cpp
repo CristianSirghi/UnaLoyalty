@@ -14,6 +14,8 @@
 
 namespace {
 
+// De la ce vârstă își poate da omul singur acordul (Legea 195/2024, art. 8). Ca pe server.
+constexpr int kMinAge = 14;
 // Cheia din QSettings unde stă tokenul sesiunii.
 const auto kTokenKey = QStringLiteral("session/token");
 // Numele sub care stau datele contului în LocalCache.
@@ -71,7 +73,8 @@ QString SessionService::testCode() const { return m_testCode; }
 int SessionService::resendAfter() const { return m_resendAfter; }
 
 void SessionService::startRegistration(const QString &firstName, const QString &lastName,
-                                       const QDate &birthDate, const QString &phone, bool force)
+                                       const QDate &birthDate, const QString &phone,
+                                       bool consent, bool force)
 {
     m_purpose = Purpose::Register;
     m_channel = QStringLiteral("sms");
@@ -79,6 +82,7 @@ void SessionService::startRegistration(const QString &firstName, const QString &
     m_pendingFirstName = firstName.trimmed();
     m_pendingLastName = lastName.trimmed();
     m_pendingBirthDate = birthDate;
+    m_pendingConsent = consent;
     m_force = force;
 
     if (m_pendingFirstName.isEmpty() || m_pendingLastName.isEmpty()) {
@@ -88,6 +92,14 @@ void SessionService::startRegistration(const QString &firstName, const QString &
     // Ca pe server: o zi între 1900 și azi.
     if (!birthDate.isValid() || birthDate.year() < 1900 || birthDate > QDate::currentDate()) {
         fail(QStringLiteral("birth_date_invalid"), {}, false);
+        return;
+    }
+    if (birthDate.addYears(kMinAge) > QDate::currentDate()) {
+        fail(QStringLiteral("age_restricted"), {}, false);
+        return;
+    }
+    if (!consent) {
+        fail(QStringLiteral("consent_required"), {}, false);
         return;
     }
     requestCode();
@@ -214,6 +226,8 @@ void SessionService::confirmCode(const QString &code)
         params.insert(QStringLiteral("first_name"), m_pendingFirstName);
         params.insert(QStringLiteral("last_name"), m_pendingLastName);
         params.insert(QStringLiteral("birth_date"), m_pendingBirthDate.toString(Qt::ISODate));
+        if (m_pendingConsent)
+            params.insert(QStringLiteral("consent"), QStringLiteral("1"));
     }
 
     ApiClient::instance()->commandPost(
@@ -249,6 +263,7 @@ void SessionService::finishSession(const QJsonValue &data)
     m_pendingFirstName.clear();
     m_pendingLastName.clear();
     m_pendingBirthDate = {};
+    m_pendingConsent = false;
 
     takeAccount(answer.value(QLatin1String("ACCOUNT")).toObject());
     emit signedInChanged();
@@ -429,6 +444,10 @@ QString SessionService::messageFor(const QString &code, const QJsonValue &data) 
         return tr("Enter your first and last name.");
     if (code == u"birth_date_invalid")
         return tr("Choose your date of birth.");
+    if (code == u"age_restricted")
+        return tr("You can create an account from the age of 14.");
+    if (code == u"consent_required")
+        return tr("To create an account, agree to the Privacy Policy.");
     if (code == u"account_not_found")
         return byEmail ? tr("There is no account with this email.")
                        : tr("There is no account with this phone number.");

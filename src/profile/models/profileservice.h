@@ -4,6 +4,7 @@
 #include <QPointer>
 #include <QString>
 #include <QTranslator>
+#include <QUrl>
 #include <QtQml/qqmlregistration.h>
 
 class QQmlEngine;
@@ -22,6 +23,9 @@ class SessionService;
 //
 // Și tema: "auto" (ca telefonul), "light" sau "dark". Implicit "auto"; aleasă în Profil,
 // se ține minte (QSettings). Theme.mode o citește de aici.
+//
+// privacyUrl: politica de confidențialitate, în limba aplicației (pagină web, de deschis cu
+// Qt.openUrlExternally).
 class ProfileService : public QObject
 {
     Q_OBJECT
@@ -36,6 +40,7 @@ class ProfileService : public QObject
     Q_PROPERTY(QString initials READ initials NOTIFY profileChanged)
     Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY languageChanged)
     Q_PROPERTY(QString theme READ theme WRITE setTheme NOTIFY themeChanged)
+    Q_PROPERTY(QUrl privacyUrl READ privacyUrl NOTIFY languageChanged)
 
 public:
     explicit ProfileService(QQmlEngine *engine, QObject *parent = nullptr);
@@ -53,6 +58,8 @@ public:
 
     QString theme() const;
     void setTheme(const QString &theme);
+
+    QUrl privacyUrl() const;
 
 signals:
     void languageChanged();

@@ -34,7 +34,7 @@ Page {
     AppDialog {
         id: deleteDialog
         title: qsTr("Delete account?")
-        text: qsTr("Your account will be deleted: name, phone number and email. Your cards and points stay with each venue. This can't be undone.")
+        text: qsTr("Your account will be deleted: name, phone number and email. Your card will be deactivated, and its points can no longer be used. This can't be undone.")
         acceptText: qsTr("Delete account")
         rejectText: qsTr("Cancel")
         destructive: true

@@ -6,6 +6,7 @@ import UnaLoyalty
 // Contul nou: prenumele, numele, data nașterii, telefonul. Telefonul se confirmă cu codul primit
 // prin SMS (pagina codului); contul (și cardul lui activ) se creează abia după cod. Dacă numărul are deja un cont, omul
 // alege: intră în el sau numărul e acum al lui (trece la contul nou).
+// Fără bifa de acord (nebifată la început) nu pleacă nimic la server.
 Page {
     id: page
     title: qsTr("Create account")
@@ -28,9 +29,15 @@ Page {
     }
 
     function submit(force) {
+        // Enter de pe tastatură ajunge aici și cu butonul inactiv: tastatura se închide, ca bifa
+        // să se vadă.
+        if (!consent.checked) {
+            Qt.inputMethod.hide()
+            return
+        }
         clearErrors()
         SessionService.startRegistration(firstName.text, lastName.text, birthDate.value,
-                                         phoneField.text, force)
+                                         phoneField.text, consent.checked, force)
     }
 
     Component.onCompleted: {
@@ -50,7 +57,7 @@ Page {
                 takenDialog.open()
             else if (code === "name_invalid")
                 page.nameError = message
-            else if (code === "birth_date_invalid")
+            else if (code === "birth_date_invalid" || code === "age_restricted")
                 page.birthDateError = message
             else if (code === "phone_invalid")
                 page.phoneError = message
@@ -143,6 +150,13 @@ Page {
                 onAccepted: page.submit(false)
             }
 
+            AppCheckBox {
+                id: consent
+                Layout.fillWidth: true
+                text: qsTr("I agree to the processing of my personal data and I have read the <a href=\"privacy\">Privacy Policy</a>.")
+                onLinkActivated: Qt.openUrlExternally(ProfileService.privacyUrl)
+            }
+
             Text {
                 Layout.fillWidth: true
                 visible: page.errorText !== ""
@@ -157,6 +171,7 @@ Page {
                 text: qsTr("Continue")
                 enabled: firstName.text.trim() !== "" && lastName.text.trim() !== ""
                          && birthDate.hasValue && phoneField.text.trim() !== ""
+                         && consent.checked
                 busy: SessionService.busy
                 onClicked: page.submit(false)
             }

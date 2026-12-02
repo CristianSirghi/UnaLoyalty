@@ -274,8 +274,8 @@
     </message>
     <message>
         <location filename="../src/profile/ProfilePage.qml" line="37"/>
-        <source>Your account will be deleted: name, phone number and email. Your cards and points stay with each venue. This can&apos;t be undone.</source>
-        <translation>Contul va fi șters: numele, numărul de telefon și emailul. Cardurile și punctele rămân la fiecare local. Nu se poate anula.</translation>
+        <source>Your account will be deleted: name, phone number and email. Your card will be deactivated, and its points can no longer be used. This can&apos;t be undone.</source>
+        <translation>Contul va fi șters: numele, numărul de telefon și emailul. Cardul va fi dezactivat, iar punctele de pe el nu mai pot fi folosite. Nu se poate anula.</translation>
     </message>
     <message>
         <location filename="../src/profile/ProfilePage.qml" line="47"/>
@@ -430,57 +430,62 @@
 <context>
     <name>RegisterPage</name>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="11"/>
+        <location filename="../src/auth/RegisterPage.qml" line="12"/>
         <source>Create account</source>
         <translation>Creează cont</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="64"/>
+        <location filename="../src/auth/RegisterPage.qml" line="71"/>
         <source>This number already has an account</source>
         <translation>Acest număr are deja un cont</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="65"/>
+        <location filename="../src/auth/RegisterPage.qml" line="72"/>
         <source>If the account is yours, sign in. If you got this number recently and the old account isn&apos;t yours, create a new one: the number will move to it.</source>
         <translation>Dacă e contul tău, intră în el. Dacă ai primit numărul de curând și contul vechi nu e al tău, creează unul nou: numărul va trece la el.</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="66"/>
+        <location filename="../src/auth/RegisterPage.qml" line="73"/>
         <source>Sign in</source>
         <translation>Intră în cont</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="67"/>
+        <location filename="../src/auth/RegisterPage.qml" line="74"/>
         <source>The number is mine now</source>
         <translation>Numărul e acum al meu</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="97"/>
+        <location filename="../src/auth/RegisterPage.qml" line="104"/>
         <source>First name</source>
         <translation>Prenume</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="108"/>
+        <location filename="../src/auth/RegisterPage.qml" line="115"/>
         <source>Last name</source>
         <translation>Nume</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="122"/>
+        <location filename="../src/auth/RegisterPage.qml" line="129"/>
         <source>Date of birth</source>
         <translation>Data nașterii</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="135"/>
+        <location filename="../src/auth/RegisterPage.qml" line="142"/>
         <source>Phone number</source>
         <translation>Număr de telefon</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="138"/>
+        <location filename="../src/auth/RegisterPage.qml" line="145"/>
         <source>We&apos;ll send a code by SMS to confirm it.</source>
         <translation>Îți trimitem un cod prin SMS ca să-l confirmi.</translation>
     </message>
     <message>
-        <location filename="../src/auth/RegisterPage.qml" line="157"/>
+        <location filename="../src/auth/RegisterPage.qml" line="156"/>
+        <source>I agree to the processing of my personal data and I have read the &lt;a href=&quot;privacy&quot;&gt;Privacy Policy&lt;/a&gt;.</source>
+        <translation>Sunt de acord cu prelucrarea datelor mele personale și am citit &lt;a href=&quot;privacy&quot;&gt;Politica de confidențialitate&lt;/a&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../src/auth/RegisterPage.qml" line="171"/>
         <source>Continue</source>
         <translation>Continuă</translation>
     </message>
@@ -488,57 +493,67 @@
 <context>
     <name>SessionService</name>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="423"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="438"/>
         <source>No connection to the server. Check the internet and try again.</source>
         <translation>Nu există legătură cu serverul. Verifică internetul și încearcă din nou.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="425"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="440"/>
         <source>Check the phone number.</source>
         <translation>Verifică numărul de telefon.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="427"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="442"/>
         <source>The email address is wrong. Enter a different address.</source>
         <translation>Adresa introdusă este greșită. Introduceți o altă adresă.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="429"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="444"/>
         <source>Enter your first and last name.</source>
         <translation>Scrie prenumele și numele.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="431"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="446"/>
         <source>Choose your date of birth.</source>
         <translation>Alege data nașterii.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="433"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="448"/>
+        <source>You can create an account from the age of 14.</source>
+        <translation>Îți poți face cont de la 14 ani.</translation>
+    </message>
+    <message>
+        <location filename="../src/auth/models/sessionservice.cpp" line="450"/>
+        <source>To create an account, agree to the Privacy Policy.</source>
+        <translation>Ca să-ți faci cont, acceptă Politica de confidențialitate.</translation>
+    </message>
+    <message>
+        <location filename="../src/auth/models/sessionservice.cpp" line="452"/>
         <source>There is no account with this email.</source>
         <translation>Nu există cont cu acest email.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="434"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="453"/>
         <source>There is no account with this phone number.</source>
         <translation>Nu există cont cu acest număr de telefon.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="436"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="455"/>
         <source>This phone number already has an account.</source>
         <translation>Acest număr de telefon are deja un cont.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="438"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="457"/>
         <source>This email belongs to another account.</source>
         <translation>Acest email e la alt cont.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="440"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="459"/>
         <source>You can&apos;t delete the email: it&apos;s the only way to sign in to your account.</source>
         <translation>Emailul nu se poate șterge: e singura cale de intrare în cont.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/auth/models/sessionservice.cpp" line="442"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="461"/>
         <source>Wait %n second(s) before asking for a new code.</source>
         <translation>
             <numerusform>Așteaptă %n secundă până ceri un cod nou.</numerusform>
@@ -547,7 +562,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/auth/models/sessionservice.cpp" line="444"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="463"/>
         <source>Too many codes. Try again in %n minute(s).</source>
         <translation>
             <numerusform>Prea multe coduri. Încearcă din nou peste %n minut.</numerusform>
@@ -556,32 +571,32 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="446"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="465"/>
         <source>Wrong code. Check it and try again.</source>
         <translation>Cod greșit. Verifică-l și încearcă din nou.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="448"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="467"/>
         <source>The code has expired. Ask for a new one.</source>
         <translation>Codul a expirat. Cere unul nou.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="450"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="469"/>
         <source>Too many wrong attempts. Ask for a new code.</source>
         <translation>Prea multe încercări greșite. Cere un cod nou.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="452"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="471"/>
         <source>Your session has ended. Sign in again.</source>
         <translation>Sesiunea s-a încheiat. Intră din nou în cont.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="454"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="473"/>
         <source>Sending codes isn&apos;t available yet.</source>
         <translation>Trimiterea codurilor nu e încă disponibilă.</translation>
     </message>
     <message>
-        <location filename="../src/auth/models/sessionservice.cpp" line="455"/>
+        <location filename="../src/auth/models/sessionservice.cpp" line="474"/>
         <source>Something went wrong on the server. Try again later.</source>
         <translation>Ceva n-a mers pe server. Încearcă mai târziu.</translation>
     </message>

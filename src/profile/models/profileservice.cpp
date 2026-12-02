@@ -1,6 +1,7 @@
 #include "profileservice.h"
 
 #include "auth/models/sessionservice.h"
+#include "core/serverconfig.h"
 
 #include <QCoreApplication>
 #include <QDebug>
@@ -148,6 +149,11 @@ void ProfileService::setTheme(const QString &theme)
     m_theme = theme;
     QSettings().setValue(kThemeKey, m_theme);
     emit themeChanged();
+}
+
+QUrl ProfileService::privacyUrl() const
+{
+    return QUrl(ServerConfig::privacyUrl(m_language));
 }
 
 void ProfileService::applyLanguage()

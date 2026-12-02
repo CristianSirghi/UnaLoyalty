@@ -10,7 +10,7 @@
 // Contul clientului și sesiunea lui, pentru QML: SessionService.signedIn, .busy, .firstName...
 // Regulile stau pe server (pachetul PG_LOYALTY, docs/SCOP.md „Conturile”); aici doar pașii:
 //
-//   înregistrare: startRegistration(prenume, nume, data nașterii, telefon) → cod prin SMS
+//   înregistrare: startRegistration(prenume, nume, data nașterii, telefon, acord) → cod prin SMS
 //                 → confirmCode(cod); serverul face și cardul activ al contului
 //   intrare:      startSignIn("sms", telefon) sau startSignIn("email", email) → confirmCode(cod)
 //   ieșire:       signOut();   ștergerea contului: deleteAccount()
@@ -72,9 +72,11 @@ public:
     // Cont nou: SMS cu cod pe telefon. force = omul a confirmat că numărul, deja al altui
     // cont, e acum al lui (după requestFailed("phone_registered", ...)). Data nașterii pleacă
     // la server odată cu numele, după cod (persoana și cardul din Back o cer).
+    // consent = omul a bifat acordul; fără el, sau sub 14 ani, nu pleacă niciun cod
+    // (consent_required, age_restricted). Serverul verifică și el.
     Q_INVOKABLE void startRegistration(const QString &firstName, const QString &lastName,
                                        const QDate &birthDate, const QString &phone,
-                                       bool force = false);
+                                       bool consent, bool force = false);
     // Intrare: channel "sms" (target = telefonul) sau "email".
     Q_INVOKABLE void startSignIn(const QString &channel, const QString &target);
     // Emailul contului (din Profil): cod pe email, confirmat tot cu confirmCode. După asta se
@@ -138,6 +140,7 @@ private:
     QString m_pendingFirstName; // la înregistrare
     QString m_pendingLastName;
     QDate m_pendingBirthDate;
+    bool m_pendingConsent = false;
     bool m_force = false;
     QString m_requestId;
     QString m_codeTarget;
