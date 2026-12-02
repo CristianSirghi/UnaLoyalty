@@ -20,6 +20,7 @@ struct ReceiptLine
 // Rândurile au câmpurile name, quantity, price, sum. Odată cu produsele vine și plata bonului
 // în bani: cash (numerar) și card (card bancar), în lei; amândouă 0 până vin. Cât timp așteaptă
 // răspunsul, loading e true; dacă n-au putut fi aduse (ex. casa nu răspunde), failed e true.
+// După failed, le cere din nou singur când revine conexiunea (ApiClient.online).
 class ReceiptLinesModel : public QAbstractListModel
 {
     Q_OBJECT

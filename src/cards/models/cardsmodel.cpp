@@ -24,6 +24,8 @@ QVariant CardsModel::data(const QModelIndex &index, int role) const
     case BrandColorRole:    return card.brandColor;
     case BonusPercentRole:  return card.bonusPercent;
     case MaxPayPercentRole: return card.maxPayPercent;
+    case StatusRole:        return card.status;
+    case DiscountRole:      return card.discount;
     }
     return {};
 }
@@ -38,6 +40,8 @@ QHash<int, QByteArray> CardsModel::roleNames() const
         { BrandColorRole,    "brandColor" },
         { BonusPercentRole,  "bonusPercent" },
         { MaxPayPercentRole, "maxPayPercent" },
+        { StatusRole,        "status" },
+        { DiscountRole,      "discount" },
     };
 }
 

@@ -3,13 +3,15 @@ import QtQuick.Layouts
 import QtQuick.Shapes
 import UnaLoyalty
 
-// Ce se vede în locul bonurilor când cardul nu are încă niciunul:
-// un desen simplu (un bon cu un „+”) și două rânduri de text.
+// Ce se vede în locul bonurilor când lista e goală: un desen simplu (un bon cu un „+”) și două
+// rânduri de text. Cardul nu are încă bonuri sau (failed) nu s-au putut încărca.
 ColumnLayout {
     id: root
 
     // Culoarea localului, pentru cercul cu „+”.
     property color accent: Theme.primary
+    // Bonurile nu s-au putut încărca (ReceiptsModel.failed): poate are, dar nu știm.
+    property bool failed: false
 
     spacing: Theme.spaceS
 
@@ -75,7 +77,7 @@ ColumnLayout {
     Text {
         Layout.fillWidth: true
         horizontalAlignment: Text.AlignHCenter
-        text: qsTr("No receipts here yet")
+        text: root.failed ? qsTr("Couldn't load the receipts") : qsTr("No receipts here yet")
         color: Theme.textPrimary
         font.pixelSize: Theme.fontBodyLarge
         font.weight: Font.DemiBold
@@ -84,7 +86,11 @@ ColumnLayout {
     Text {
         Layout.fillWidth: true
         horizontalAlignment: Text.AlignHCenter
-        text: qsTr("Show the code at the till and points appear after your first receipt.")
+        text: !root.failed
+              ? qsTr("Show the code at the till and points appear after your first receipt.")
+              : ApiClient.online
+                ? qsTr("Pull down to try again.")
+                : qsTr("They'll appear when the connection is back.")
         color: Theme.textSecondary
         font.pixelSize: Theme.fontBodySmall
         wrapMode: Text.WordWrap

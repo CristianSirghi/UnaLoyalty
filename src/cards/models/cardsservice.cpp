@@ -31,6 +31,8 @@ Card cardFromJson(const QJsonObject &json)
         card.brandColor = kDefaultBrandColor;
     card.bonusPercent = json.value(QLatin1String("BONUS_PRC")).toDouble();
     card.maxPayPercent = json.value(QLatin1String("MAX_BONUS_USE_PRC")).toDouble();
+    card.status = json.value(QLatin1String("STATUS")).toInt(CardsModel::Active);
+    card.discount = json.value(QLatin1String("DISCOUNT")).toDouble();
     return card;
 }
 

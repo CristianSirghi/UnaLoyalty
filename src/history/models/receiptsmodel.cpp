@@ -120,6 +120,7 @@ void ReceiptsModel::load()
     // Bonurile cardului vechi dispar imediat: să nu apară o clipă sub cardul nou.
     // O reîmprospătare a cardului vechi nu mai contează (răspunsul ei e ignorat).
     setRefreshing(false);
+    setFailed(false);
     setReceipts({});
     if (m_barcode.isEmpty()) {
         setLoading(false);
@@ -133,6 +134,11 @@ void ReceiptsModel::load()
 bool ReceiptsModel::refreshing() const
 {
     return m_refreshing;
+}
+
+bool ReceiptsModel::failed() const
+{
+    return m_failed;
 }
 
 void ReceiptsModel::refresh()
@@ -154,9 +160,13 @@ void ReceiptsModel::request()
             // Între timp s-a ales alt card: răspunsul ăsta nu mai contează.
             if (!self || self->m_barcode != barcode)
                 return;
+            // failed înainte de loading: altfel ar apărea o clipă „fără bonuri”.
+            // Un răspuns bun e mereu o listă (goală, dacă nu are bonuri).
+            const bool good = result.ok && result.data.isArray();
+            self->setFailed(!good);
             self->setLoading(false);
             self->setRefreshing(false);
-            if (!result.ok) {
+            if (!good) {
                 qWarning() << "get_receipts:" << result.error;
                 return;
             }
@@ -184,6 +194,14 @@ void ReceiptsModel::setRefreshing(bool refreshing)
         return;
     m_refreshing = refreshing;
     emit refreshingChanged();
+}
+
+void ReceiptsModel::setFailed(bool failed)
+{
+    if (m_failed == failed)
+        return;
+    m_failed = failed;
+    emit failedChanged();
 }
 
 void ReceiptsModel::setLoading(bool loading)

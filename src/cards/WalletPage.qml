@@ -271,15 +271,26 @@ Page {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         Layout.preferredWidth: 1
-                        readonly property bool known: page.selectedCard !== null
-                                                      && page.selectedCard.bonusPercent > 0
-                        label: qsTr("Bonus on every receipt")
-                        value: known ? Format.percent(page.selectedCard.bonusPercent) : "—"
+                        // Ce dă cardul: puncte, reducere pe loc sau amândouă (reducerea, în notă).
+                        readonly property real bonus: page.selectedCard ? page.selectedCard.bonusPercent : 0
+                        readonly property real discount: page.selectedCard ? page.selectedCard.discount : 0
+                        readonly property real maxPay: page.selectedCard ? page.selectedCard.maxPayPercent : 0
+                        readonly property bool discountOnly: bonus <= 0 && discount > 0
+                        label: discountOnly ? qsTr("Discount on every receipt")
+                                            : qsTr("Bonus on every receipt")
+                        value: discountOnly ? Format.percent(discount)
+                                            : bonus > 0 ? Format.percent(bonus) : "—"
                         valueColor: page.accent
-                        note: known && page.selectedCard.maxPayPercent > 0
-                              ? qsTr("Pay with points up to %1 of the receipt")
-                                    .arg(Format.percent(page.selectedCard.maxPayPercent))
-                              : ""
+                        note: {
+                            const lines = []
+                            if (bonus > 0 && maxPay > 0)
+                                lines.push(qsTr("Pay with points up to %1 of the receipt")
+                                               .arg(Format.percent(maxPay)))
+                            if (bonus > 0 && discount > 0)
+                                lines.push(qsTr("Plus %1 discount on every receipt")
+                                               .arg(Format.percent(discount)))
+                            return lines.join("\n")
+                        }
                     }
                 }
             }
@@ -336,6 +347,7 @@ Page {
                 visible: page.selectedCard !== null && recentReceipts.count === 0
                          && !recentReceipts.loading
                 accent: page.accent
+                failed: recentReceipts.failed
             }
 
             // ---- Pe „+ Adaugă un card”: o explicație în loc de puncte și bonuri ----

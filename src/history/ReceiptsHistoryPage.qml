@@ -25,6 +25,15 @@ Page {
         barcode: page.barcode
     }
 
+    // A revenit conexiunea: bonurile care n-au putut veni se cer din nou.
+    Connections {
+        target: ApiClient
+        function onOnlineChanged() {
+            if (ApiClient.online && allReceipts.failed)
+                allReceipts.refresh()
+        }
+    }
+
     AppFlickable {
         anchors.fill: parent
         contentHeight: content.implicitHeight + Theme.spaceXl
@@ -81,6 +90,7 @@ Page {
                 // Nu cât încă se încarcă: altfel ar apărea o clipă „fără bonuri”.
                 visible: allReceipts.count === 0 && !allReceipts.loading
                 accent: page.accent
+                failed: allReceipts.failed
             }
         }
     }

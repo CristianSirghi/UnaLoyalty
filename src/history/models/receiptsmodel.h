@@ -27,6 +27,8 @@ struct Receipt
 // pointsSpent. Cât timp așteaptă răspunsul, loading e true.
 // refresh(): cere bonurile din nou fără să golească lista (pull to refresh); refreshing e
 // true până vine răspunsul, loading rămâne false.
+// failed: ultima cerere n-a mers. Cu lista goală înseamnă „nu știm ce bonuri sunt”, nu „nu are
+// bonuri”; dacă erau deja bonuri, rămân.
 class ReceiptsModel : public QAbstractListModel
 {
     Q_OBJECT
@@ -37,6 +39,7 @@ class ReceiptsModel : public QAbstractListModel
     Q_PROPERTY(int count READ count NOTIFY countChanged)
     Q_PROPERTY(bool loading READ loading NOTIFY loadingChanged)
     Q_PROPERTY(bool refreshing READ refreshing NOTIFY refreshingChanged)
+    Q_PROPERTY(bool failed READ failed NOTIFY failedChanged)
 
 public:
     enum Role {
@@ -60,6 +63,7 @@ public:
     int count() const;
     bool loading() const;
     bool refreshing() const;
+    bool failed() const;
 
     Q_INVOKABLE void refresh();
 
@@ -73,6 +77,7 @@ signals:
     void countChanged();
     void loadingChanged();
     void refreshingChanged();
+    void failedChanged();
 
 private:
     void load();
@@ -80,10 +85,12 @@ private:
     void setReceipts(const QList<Receipt> &receipts);
     void setLoading(bool loading);
     void setRefreshing(bool refreshing);
+    void setFailed(bool failed);
 
     QString m_barcode;
     int m_limit = 0;
     QList<Receipt> m_receipts;
     bool m_loading = false;
     bool m_refreshing = false;
+    bool m_failed = false;
 };

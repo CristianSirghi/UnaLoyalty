@@ -252,70 +252,75 @@
         <translation>Ieși din cont?</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="22"/>
+        <location filename="../src/profile/ProfilePage.qml" line="27"/>
         <source>You can sign in again anytime with your phone number.</source>
         <translation>Poți intra din nou oricând cu numărul de telefon.</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="24"/>
-        <location filename="../src/profile/ProfilePage.qml" line="33"/>
+        <location filename="../src/profile/ProfilePage.qml" line="28"/>
+        <source>You have no connection. You won&apos;t be able to sign in again or see your card until it&apos;s back.</source>
+        <translation>Nu ai conexiune. Nu vei putea intra din nou și nu vei vedea cardul până revine.</translation>
+    </message>
+    <message>
+        <location filename="../src/profile/ProfilePage.qml" line="30"/>
+        <location filename="../src/profile/ProfilePage.qml" line="39"/>
         <source>Cancel</source>
         <translation>Anulează</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="30"/>
+        <location filename="../src/profile/ProfilePage.qml" line="36"/>
         <source>Delete account?</source>
         <translation>Ștergi contul?</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="31"/>
+        <location filename="../src/profile/ProfilePage.qml" line="37"/>
         <source>Your account will be deleted: name, phone number and email. Your cards and points stay with each venue. This can&apos;t be undone.</source>
         <translation>Contul va fi șters: numele, numărul de telefon și emailul. Cardurile și punctele rămân la fiecare local. Nu se poate anula.</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="41"/>
+        <location filename="../src/profile/ProfilePage.qml" line="47"/>
         <source>The account wasn&apos;t deleted</source>
         <translation>Contul nu a fost șters</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="169"/>
+        <location filename="../src/profile/ProfilePage.qml" line="175"/>
         <source>Language</source>
         <translation>Limba</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="207"/>
+        <location filename="../src/profile/ProfilePage.qml" line="213"/>
         <source>Theme</source>
         <translation>Tema</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="215"/>
+        <location filename="../src/profile/ProfilePage.qml" line="221"/>
         <source>System</source>
         <translation>Automată</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="216"/>
+        <location filename="../src/profile/ProfilePage.qml" line="222"/>
         <source>Light</source>
         <translation>Luminoasă</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="217"/>
+        <location filename="../src/profile/ProfilePage.qml" line="223"/>
         <source>Dark</source>
         <translation>Întunecată</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="243"/>
+        <location filename="../src/profile/ProfilePage.qml" line="249"/>
         <source>About the app</source>
         <translation>Despre aplicație</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="23"/>
-        <location filename="../src/profile/ProfilePage.qml" line="250"/>
+        <location filename="../src/profile/ProfilePage.qml" line="29"/>
+        <location filename="../src/profile/ProfilePage.qml" line="256"/>
         <source>Sign out</source>
         <translation>Ieși din cont</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="32"/>
-        <location filename="../src/profile/ProfilePage.qml" line="262"/>
+        <location filename="../src/profile/ProfilePage.qml" line="38"/>
+        <location filename="../src/profile/ProfilePage.qml" line="268"/>
         <source>Delete account</source>
         <translation>Șterge contul</translation>
     </message>
@@ -389,14 +394,29 @@
 <context>
     <name>ReceiptsEmptyState</name>
     <message>
-        <location filename="../src/history/ReceiptsEmptyState.qml" line="78"/>
+        <location filename="../src/history/ReceiptsEmptyState.qml" line="80"/>
         <source>No receipts here yet</source>
         <translation>Încă nu ai bonuri aici</translation>
     </message>
     <message>
-        <location filename="../src/history/ReceiptsEmptyState.qml" line="87"/>
+        <location filename="../src/history/ReceiptsEmptyState.qml" line="80"/>
+        <source>Couldn&apos;t load the receipts</source>
+        <translation>Bonurile nu s-au putut încărca</translation>
+    </message>
+    <message>
+        <location filename="../src/history/ReceiptsEmptyState.qml" line="90"/>
         <source>Show the code at the till and points appear after your first receipt.</source>
         <translation>Arată codul la casă și punctele apar după primul bon.</translation>
+    </message>
+    <message>
+        <location filename="../src/history/ReceiptsEmptyState.qml" line="92"/>
+        <source>Pull down to try again.</source>
+        <translation>Trage în jos ca să încerci din nou.</translation>
+    </message>
+    <message>
+        <location filename="../src/history/ReceiptsEmptyState.qml" line="93"/>
+        <source>They&apos;ll appear when the connection is back.</source>
+        <translation>Apar când revine conexiunea.</translation>
     </message>
 </context>
 <context>
@@ -617,19 +637,39 @@
 <context>
     <name>WalletCard</name>
     <message>
-        <location filename="../src/cards/WalletCard.qml" line="72"/>
+        <location filename="../src/cards/WalletCard.qml" line="27"/>
+        <source>Card not activated</source>
+        <translation>Card neactivat</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/WalletCard.qml" line="28"/>
+        <source>Card blocked</source>
+        <translation>Card blocat</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/WalletCard.qml" line="29"/>
+        <source>Card cancelled</source>
+        <translation>Card anulat</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/WalletCard.qml" line="87"/>
         <source>Enlarge code</source>
         <translation>Mărește codul</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletCard.qml" line="87"/>
+        <location filename="../src/cards/WalletCard.qml" line="119"/>
         <source>Card barcode; tap to enlarge</source>
         <translation>Codul de bare al cardului; atinge ca să-l mărești</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletCard.qml" line="109"/>
+        <location filename="../src/cards/WalletCard.qml" line="142"/>
         <source>Tap the code to enlarge it at the till</source>
         <translation>Atinge codul ca să-l mărești la casă</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/WalletCard.qml" line="166"/>
+        <source>Contact the venue.</source>
+        <translation>Adresează-te localului.</translation>
     </message>
 </context>
 <context>
@@ -660,32 +700,42 @@
         <translation>Actualizat %1</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="276"/>
+        <location filename="../src/cards/WalletPage.qml" line="279"/>
+        <source>Discount on every receipt</source>
+        <translation>Reducere la fiecare bon</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/WalletPage.qml" line="280"/>
         <source>Bonus on every receipt</source>
         <translation>Bonus la fiecare bon</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="280"/>
+        <location filename="../src/cards/WalletPage.qml" line="287"/>
         <source>Pay with points up to %1 of the receipt</source>
         <translation>Plătești cu puncte până la %1 din bon</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="299"/>
+        <location filename="../src/cards/WalletPage.qml" line="290"/>
+        <source>Plus %1 discount on every receipt</source>
+        <translation>Și %1 reducere la fiecare bon</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/WalletPage.qml" line="310"/>
         <source>Recent receipts</source>
         <translation>Ultimele bonuri</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="310"/>
+        <location filename="../src/cards/WalletPage.qml" line="321"/>
         <source>All</source>
         <translation>Toate</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="353"/>
+        <location filename="../src/cards/WalletPage.qml" line="365"/>
         <source>Have a card from another venue?</source>
         <translation>Ai un card de la alt local?</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="362"/>
+        <location filename="../src/cards/WalletPage.qml" line="374"/>
         <source>Add it here and keep them all in one place.</source>
         <translation>Îl adaugi aici și le ai pe toate într-un singur loc.</translation>
     </message>

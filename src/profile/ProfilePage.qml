@@ -19,7 +19,13 @@ Page {
     AppDialog {
         id: signOutDialog
         title: qsTr("Sign out?")
-        text: qsTr("You can sign in again anytime with your phone number.")
+        // Fără conexiune, ieșirea e o capcană: cardul se șterge de pe telefon, iar codul pentru
+        // intrare nu poate veni. Pe Profil nu pleacă cereri, deci întrebăm serverul la deschidere;
+        // textul se schimbă singur dacă nu răspunde.
+        onOpened: ApiClient.ping()
+        text: ApiClient.online
+              ? qsTr("You can sign in again anytime with your phone number.")
+              : qsTr("You have no connection. You won't be able to sign in again or see your card until it's back.")
         acceptText: qsTr("Sign out")
         rejectText: qsTr("Cancel")
         onAccepted: SessionService.signOut()

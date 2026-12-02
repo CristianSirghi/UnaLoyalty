@@ -25,6 +25,11 @@ ReceiptLine lineFromJson(const QJsonObject &json)
 ReceiptLinesModel::ReceiptLinesModel(QObject *parent)
     : QAbstractListModel(parent)
 {
+    // A revenit conexiunea: produsele care n-au putut veni se cer din nou.
+    connect(ApiClient::instance(), &ApiClient::onlineChanged, this, [this] {
+        if (m_failed && ApiClient::instance()->online())
+            scheduleLoad();
+    });
 }
 
 QString ReceiptLinesModel::barcode() const

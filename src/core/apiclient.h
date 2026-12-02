@@ -26,9 +26,10 @@ class QJSEngine;
 // X-Loyalty-Token. Când serverul îl refuză (token_invalid, token_expired, token_required),
 // vine semnalul sessionRejected().
 //
-// În QML se folosește doar ApiClient.online: ultima cerere a ajuns la server? (banda „Fără
+// În QML se folosesc doar ApiClient.online și ping(). online: ultima cerere a ajuns la server? (banda „Fără
 // conexiune” din Main.qml). Cât e false, serverul e întrebat singur (ping) la câteva secunde,
-// deci revine la true și pe o pagină care nu cere nimic.
+// deci revine la true și pe o pagină care nu cere nimic. ping() îl întreabă acum: pentru o
+// pagină care trebuie să știe starea de acum, nu de la ultima cerere.
 class ApiClient : public QObject
 {
     Q_OBJECT
@@ -53,6 +54,7 @@ public:
     static ApiClient *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
 
     bool online() const;
+    Q_INVOKABLE void ping();
 
     // Adresa de bază a serverului, terminată cu "/": căile se adaugă după ea.
     QUrl baseUrl() const;
@@ -81,7 +83,6 @@ private:
     explicit ApiClient(QObject *parent);
 
     void setOnline(bool online);
-    void ping();
     void handle(QNetworkReply *reply, Callback done);
     void prepare(QNetworkRequest &request) const;
 

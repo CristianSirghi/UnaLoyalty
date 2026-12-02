@@ -252,70 +252,75 @@
         <translation>Выйти из аккаунта?</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="22"/>
+        <location filename="../src/profile/ProfilePage.qml" line="27"/>
         <source>You can sign in again anytime with your phone number.</source>
         <translation>Вы сможете снова войти в любое время по номеру телефона.</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="24"/>
-        <location filename="../src/profile/ProfilePage.qml" line="33"/>
+        <location filename="../src/profile/ProfilePage.qml" line="28"/>
+        <source>You have no connection. You won&apos;t be able to sign in again or see your card until it&apos;s back.</source>
+        <translation>Нет соединения. Пока оно не восстановится, вы не сможете войти снова и не увидите карту.</translation>
+    </message>
+    <message>
+        <location filename="../src/profile/ProfilePage.qml" line="30"/>
+        <location filename="../src/profile/ProfilePage.qml" line="39"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="30"/>
+        <location filename="../src/profile/ProfilePage.qml" line="36"/>
         <source>Delete account?</source>
         <translation>Удалить аккаунт?</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="31"/>
+        <location filename="../src/profile/ProfilePage.qml" line="37"/>
         <source>Your account will be deleted: name, phone number and email. Your cards and points stay with each venue. This can&apos;t be undone.</source>
         <translation>Аккаунт будет удалён: имя, номер телефона и email. Карты и баллы останутся в каждом заведении. Это действие нельзя отменить.</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="41"/>
+        <location filename="../src/profile/ProfilePage.qml" line="47"/>
         <source>The account wasn&apos;t deleted</source>
         <translation>Аккаунт не удалён</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="169"/>
+        <location filename="../src/profile/ProfilePage.qml" line="175"/>
         <source>Language</source>
         <translation>Язык</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="207"/>
+        <location filename="../src/profile/ProfilePage.qml" line="213"/>
         <source>Theme</source>
         <translation>Тема</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="215"/>
+        <location filename="../src/profile/ProfilePage.qml" line="221"/>
         <source>System</source>
         <translation>Системная</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="216"/>
+        <location filename="../src/profile/ProfilePage.qml" line="222"/>
         <source>Light</source>
         <translation>Светлая</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="217"/>
+        <location filename="../src/profile/ProfilePage.qml" line="223"/>
         <source>Dark</source>
         <translation>Тёмная</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="243"/>
+        <location filename="../src/profile/ProfilePage.qml" line="249"/>
         <source>About the app</source>
         <translation>О приложении</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="23"/>
-        <location filename="../src/profile/ProfilePage.qml" line="250"/>
+        <location filename="../src/profile/ProfilePage.qml" line="29"/>
+        <location filename="../src/profile/ProfilePage.qml" line="256"/>
         <source>Sign out</source>
         <translation>Выйти из аккаунта</translation>
     </message>
     <message>
-        <location filename="../src/profile/ProfilePage.qml" line="32"/>
-        <location filename="../src/profile/ProfilePage.qml" line="262"/>
+        <location filename="../src/profile/ProfilePage.qml" line="38"/>
+        <location filename="../src/profile/ProfilePage.qml" line="268"/>
         <source>Delete account</source>
         <translation>Удалить аккаунт</translation>
     </message>
@@ -389,14 +394,29 @@
 <context>
     <name>ReceiptsEmptyState</name>
     <message>
-        <location filename="../src/history/ReceiptsEmptyState.qml" line="78"/>
+        <location filename="../src/history/ReceiptsEmptyState.qml" line="80"/>
         <source>No receipts here yet</source>
         <translation>Здесь пока нет чеков</translation>
     </message>
     <message>
-        <location filename="../src/history/ReceiptsEmptyState.qml" line="87"/>
+        <location filename="../src/history/ReceiptsEmptyState.qml" line="80"/>
+        <source>Couldn&apos;t load the receipts</source>
+        <translation>Не удалось загрузить чеки</translation>
+    </message>
+    <message>
+        <location filename="../src/history/ReceiptsEmptyState.qml" line="90"/>
         <source>Show the code at the till and points appear after your first receipt.</source>
         <translation>Покажите код на кассе — баллы появятся после первого чека.</translation>
+    </message>
+    <message>
+        <location filename="../src/history/ReceiptsEmptyState.qml" line="92"/>
+        <source>Pull down to try again.</source>
+        <translation>Потяните вниз, чтобы попробовать снова.</translation>
+    </message>
+    <message>
+        <location filename="../src/history/ReceiptsEmptyState.qml" line="93"/>
+        <source>They&apos;ll appear when the connection is back.</source>
+        <translation>Они появятся, когда восстановится соединение.</translation>
     </message>
 </context>
 <context>
@@ -617,19 +637,39 @@
 <context>
     <name>WalletCard</name>
     <message>
-        <location filename="../src/cards/WalletCard.qml" line="72"/>
+        <location filename="../src/cards/WalletCard.qml" line="27"/>
+        <source>Card not activated</source>
+        <translation>Карта не активирована</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/WalletCard.qml" line="28"/>
+        <source>Card blocked</source>
+        <translation>Карта заблокирована</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/WalletCard.qml" line="29"/>
+        <source>Card cancelled</source>
+        <translation>Карта аннулирована</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/WalletCard.qml" line="87"/>
         <source>Enlarge code</source>
         <translation>Увеличить код</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletCard.qml" line="87"/>
+        <location filename="../src/cards/WalletCard.qml" line="119"/>
         <source>Card barcode; tap to enlarge</source>
         <translation>Штрихкод карты; нажмите, чтобы увеличить</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletCard.qml" line="109"/>
+        <location filename="../src/cards/WalletCard.qml" line="142"/>
         <source>Tap the code to enlarge it at the till</source>
         <translation>Нажмите на код, чтобы увеличить его на кассе</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/WalletCard.qml" line="166"/>
+        <source>Contact the venue.</source>
+        <translation>Обратитесь в заведение.</translation>
     </message>
 </context>
 <context>
@@ -660,32 +700,42 @@
         <translation>Обновлено %1</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="276"/>
+        <location filename="../src/cards/WalletPage.qml" line="279"/>
+        <source>Discount on every receipt</source>
+        <translation>Скидка с каждого чека</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/WalletPage.qml" line="280"/>
         <source>Bonus on every receipt</source>
         <translation>Бонус с каждого чека</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="280"/>
+        <location filename="../src/cards/WalletPage.qml" line="287"/>
         <source>Pay with points up to %1 of the receipt</source>
         <translation>Оплата баллами до %1 от чека</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="299"/>
+        <location filename="../src/cards/WalletPage.qml" line="290"/>
+        <source>Plus %1 discount on every receipt</source>
+        <translation>И скидка %1 с каждого чека</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/WalletPage.qml" line="310"/>
         <source>Recent receipts</source>
         <translation>Последние чеки</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="310"/>
+        <location filename="../src/cards/WalletPage.qml" line="321"/>
         <source>All</source>
         <translation>Все</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="353"/>
+        <location filename="../src/cards/WalletPage.qml" line="365"/>
         <source>Have a card from another venue?</source>
         <translation>Есть карта другого заведения?</translation>
     </message>
     <message>
-        <location filename="../src/cards/WalletPage.qml" line="362"/>
+        <location filename="../src/cards/WalletPage.qml" line="374"/>
         <source>Add it here and keep them all in one place.</source>
         <translation>Добавьте её сюда — и все карты будут в одном месте.</translation>
     </message>

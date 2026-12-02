@@ -10,16 +10,18 @@
 struct Card
 {
     int id = 0;               // TMS_CARDS.ID
+    int status = 1;           // TMS_CARDS.STATUS (CardsModel::Status)
     QString localName;        // localul la care e cardul
     double points = 0;        // TMS_CARDS.BONUS_POINTS (pot fi fracționare: 5% din bon)
     QString barcode;          // codul EAN-13 (28... / 29...), cel scanat la casă
     QColor brandColor;        // culoarea localului (banda de sus, inițiala)
     double bonusPercent = 0;  // cât % din bon devine puncte (regula tipului de card)
     double maxPayPercent = 0; // cât % din bon se poate plăti cu puncte
+    double discount = 0;      // reducere pe loc, % din bon (regula tipului de card)
 };
 
 // Lista cardurilor. În QML, fiecare rând are câmpurile cardId, localName, points,
-// barcode, brandColor, bonusPercent, maxPayPercent. (Nu „id”: în QML e cuvânt rezervat.)
+// barcode, brandColor, bonusPercent, maxPayPercent, status, discount. (Nu „id”: în QML e cuvânt rezervat.)
 class CardsModel : public QAbstractListModel
 {
     Q_OBJECT
@@ -35,7 +37,18 @@ public:
         BrandColorRole,
         BonusPercentRole,
         MaxPayPercentRole,
+        StatusRole,
+        DiscountRole,
     };
+
+    // Starea cardului în Back (TMS_SYSS, TIP 'FD', COD 0). În QML: CardsModel.Blocked.
+    enum Status {
+        Active = 1,
+        NotActivated = 2,
+        Blocked = 3,
+        Cancelled = 4,
+    };
+    Q_ENUM(Status)
 
     explicit CardsModel(QObject *parent = nullptr);
 
