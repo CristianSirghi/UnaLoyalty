@@ -25,6 +25,10 @@
 // requestFailed (eroarea, cu codul serverului, ca pagina să aleagă ce face, ex. dialogul
 // la „phone_registered”).
 //
+// Datele contului (numele, telefonul, emailul) se păstrează și pe telefon (LocalCache): la
+// pornire apar imediat, și fără internet. Dacă la pornire serverul n-a răspuns, se cer din nou
+// când revine conexiunea sau aplicația.
+//
 // Tokenul se ține în QSettings (zona privată a aplicației) și pleacă la fiecare cerere prin
 // ApiClient. De mutat în Keystore / Keychain înainte de publicare (docs/SCOP.md).
 class SessionService : public QObject
@@ -111,6 +115,8 @@ private:
     void requestCode();
     void finishSession(const QJsonValue &data);
     void loadAccount();
+    void refreshAccountIfNeeded();
+    void takeAccount(const QJsonObject &account);
     void setAccount(const QJsonObject &account);
     void clearSession();
     void setBusy(bool busy);
@@ -123,6 +129,7 @@ private:
     QString m_lastName;
     QString m_phone;
     QString m_email;
+    bool m_accountFresh = false; // datele au venit de la server, nu doar de pe telefon
 
     // Cererea de cod în curs
     Purpose m_purpose = Purpose::SignIn;

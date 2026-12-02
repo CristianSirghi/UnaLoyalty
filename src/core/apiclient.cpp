@@ -2,7 +2,8 @@
 
 #include "serverconfig.h"
 
-#include <QCoreApplication>
+#include <QGuiApplication>
+#include <QJSEngine>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -15,6 +16,8 @@
 namespace {
 
 constexpr int kTimeoutMs = 15000;
+// Fără conexiune: la cât timp întrebăm serverul dacă a revenit.
+constexpr int kPingIntervalMs = 5000;
 
 // Codifică parametrii ca formular. Nu folosim QUrlQuery: el lasă "+" necodificat,
 // iar PHP îl citește ca spațiu (un telefon "+373..." ar ajunge " 373...").
@@ -44,6 +47,8 @@ ApiClient::ApiClient(QObject *parent)
     : QObject(parent)
     , m_network(new QNetworkAccessManager(this))
 {
+    m_pingTimer.setInterval(kPingIntervalMs);
+    connect(&m_pingTimer, &QTimer::timeout, this, &ApiClient::ping);
 }
 
 ApiClient *ApiClient::instance()
@@ -54,6 +59,41 @@ ApiClient *ApiClient::instance()
         shared->setBaseUrl(QUrl(ServerConfig::url()));
     }
     return shared;
+}
+
+ApiClient *ApiClient::create(QQmlEngine *qmlEngine, QJSEngine *jsEngine)
+{
+    Q_UNUSED(qmlEngine)
+    Q_UNUSED(jsEngine)
+    QJSEngine::setObjectOwnership(instance(), QJSEngine::CppOwnership);
+    return instance();
+}
+
+bool ApiClient::online() const
+{
+    return m_online;
+}
+
+void ApiClient::setOnline(bool online)
+{
+    if (m_online == online)
+        return;
+    m_online = online;
+    if (online)
+        m_pingTimer.stop();
+    else
+        m_pingTimer.start();
+    emit onlineChanged();
+}
+
+void ApiClient::ping()
+{
+    // Cu aplicația în fundal nu are cine să vadă banda.
+    if (m_pinging || QGuiApplication::applicationState() != Qt::ApplicationActive)
+        return;
+    m_pinging = true;
+    // Răspunsul schimbă singur starea conexiunii (handle).
+    command(QStringLiteral("ping"), {}, [this](const Result &) { m_pinging = false; });
 }
 
 void ApiClient::command(const QString &command, const QVariantMap &params, Callback done)
@@ -142,6 +182,12 @@ void ApiClient::handle(QNetworkReply *reply, Callback done)
 {
     connect(reply, &QNetworkReply::finished, this, [this, reply, done = std::move(done)]() {
         reply->deleteLater();
+
+        // Un răspuns HTTP, chiar și cu o eroare, înseamnă că serverul e acolo. Altfel: fără
+        // internet, server oprit sau a trecut timpul de așteptare.
+        const bool answered = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).isValid()
+                              && reply->error() != QNetworkReply::OperationCanceledError;
+        setOnline(answered);
 
         if (reply->error() != QNetworkReply::NoError) {
             done(failure(reply->errorString(), true));

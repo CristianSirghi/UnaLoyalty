@@ -2,14 +2,18 @@
 
 #include <QJsonValue>
 #include <QObject>
+#include <QTimer>
 #include <QUrl>
 #include <QVariantMap>
+#include <QtQml/qqmlregistration.h>
 
 #include <functional>
 
 class QNetworkAccessManager;
 class QNetworkReply;
 class QNetworkRequest;
+class QQmlEngine;
+class QJSEngine;
 
 // Singura piesă care vorbește cu serverul PHP (docs/SCOP.md). Serviciile o folosesc
 // prin ApiClient::instance() și își știu singure comenzile:
@@ -21,9 +25,17 @@ class QNetworkRequest;
 // Tokenul sesiunii (setToken, îl pune SessionService) pleacă la fiecare cerere în antetul
 // X-Loyalty-Token. Când serverul îl refuză (token_invalid, token_expired, token_required),
 // vine semnalul sessionRejected().
+//
+// În QML se folosește doar ApiClient.online: ultima cerere a ajuns la server? (banda „Fără
+// conexiune” din Main.qml). Cât e false, serverul e întrebat singur (ping) la câteva secunde,
+// deci revine la true și pe o pagină care nu cere nimic.
 class ApiClient : public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
+    QML_SINGLETON
+
+    Q_PROPERTY(bool online READ online NOTIFY onlineChanged)
 
 public:
     struct Result {
@@ -34,11 +46,13 @@ public:
     };
     using Callback = std::function<void(const Result &)>;
 
-    explicit ApiClient(QObject *parent = nullptr);
-
     // Instanța comună a aplicației, cu adresa din ServerConfig. Se creează la prima
     // folosire și trăiește cât aplicația (părinte: QCoreApplication).
     static ApiClient *instance();
+    // QML primește aceeași instanță (o ține C++, nu motorul QML).
+    static ApiClient *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
+
+    bool online() const;
 
     // Adresa de bază a serverului, terminată cu "/": căile se adaugă după ea.
     QUrl baseUrl() const;
@@ -59,12 +73,22 @@ public:
 signals:
     // Serverul a refuzat tokenul: sesiunea s-a terminat (ieșire pe alt telefon, expirare).
     void sessionRejected();
+    void onlineChanged();
 
 private:
+    // Privat: o singură instanță. Cu un constructor public fără parametri, QML și-ar face
+    // propria instanță în loc să cheme create().
+    explicit ApiClient(QObject *parent);
+
+    void setOnline(bool online);
+    void ping();
     void handle(QNetworkReply *reply, Callback done);
     void prepare(QNetworkRequest &request) const;
 
     QNetworkAccessManager *m_network;
     QUrl m_baseUrl;
     QString m_token;
+    QTimer m_pingTimer;   // merge doar cât nu e conexiune
+    bool m_online = true;
+    bool m_pinging = false;
 };

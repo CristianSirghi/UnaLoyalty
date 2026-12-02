@@ -29,6 +29,10 @@ QtObject {
     readonly property color danger:        dark ? "#E57373" : "#C62828"
     readonly property color dangerPressed: dark ? "#D35F5F" : "#A31F1F"
 
+    // Un anunț care trebuie observat, dar nu e o eroare (banda „Fără conexiune”)
+    readonly property color noticeSurface: dark ? "#3A2E17" : "#FFF1D6"
+    readonly property color noticeText:    dark ? "#FFD58A" : "#7A4B00"
+
     // Cardul din portofel: mereu alb, ca un card fizic (și codul de bare cere fond alb),
     // deci culorile lui nu se schimbă în tema întunecată.
     readonly property color cardSurface:       "#FFFFFF"

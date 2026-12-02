@@ -4,6 +4,7 @@
 #include "core/localcache.h"
 
 #include <QDebug>
+#include <QGuiApplication>
 #include <QJsonObject>
 #include <QLocale>
 #include <QPointer>
@@ -15,6 +16,8 @@ namespace {
 
 // Cheia din QSettings unde stă tokenul sesiunii.
 const auto kTokenKey = QStringLiteral("session/token");
+// Numele sub care stau datele contului în LocalCache.
+const auto kAccountCache = QStringLiteral("account");
 
 // Adresa de email arată a adresă: ceva@ceva.ceva, fără spații, cel mult 254 de caractere.
 // Ca pe server (PG_LOYALTY.valid_email): serverul rămâne cel care decide, aici doar nu
@@ -41,10 +44,17 @@ SessionService::SessionService(QObject *parent)
         if (!m_token.isEmpty())
             clearSession();
     });
+    // Pornită fără internet, aplicația n-a putut lua datele contului: le cere din nou când
+    // revine conexiunea sau când omul se întoarce în aplicație.
+    connect(ApiClient::instance(), &ApiClient::onlineChanged, this,
+            &SessionService::refreshAccountIfNeeded);
+    connect(qGuiApp, &QGuiApplication::applicationStateChanged, this,
+            &SessionService::refreshAccountIfNeeded);
 
     m_token = QSettings().value(kTokenKey).toString();
     if (!m_token.isEmpty()) {
         ApiClient::instance()->setToken(m_token);
+        setAccount(LocalCache::load(kAccountCache).data.toObject());
         loadAccount();
     }
 }
@@ -191,7 +201,7 @@ void SessionService::confirmCode(const QString &code)
                 }
                 self->m_requestId.clear();
                 self->m_testCode.clear();
-                self->setAccount(result.data.toObject());
+                self->takeAccount(result.data.toObject());
                 emit self->emailAdded();
             });
         return;
@@ -240,25 +250,47 @@ void SessionService::finishSession(const QJsonValue &data)
     m_pendingLastName.clear();
     m_pendingBirthDate = {};
 
-    setAccount(answer.value(QLatin1String("ACCOUNT")).toObject());
+    takeAccount(answer.value(QLatin1String("ACCOUNT")).toObject());
     emit signedInChanged();
 }
 
 // La pornire, cu tokenul salvat: numele și telefonul de pe server. Fără rețea rămânem în
-// cont (tokenul poate fi încă bun); un token refuzat vine prin sessionRejected.
+// cont (tokenul poate fi încă bun), cu datele de pe telefon; un token refuzat vine prin
+// sessionRejected.
 void SessionService::loadAccount()
 {
+    const QString token = m_token;
     ApiClient::instance()->commandPost(
         QStringLiteral("get_account"), {},
-        [self = QPointer<SessionService>(this)](const ApiClient::Result &result) {
-            if (!self)
+        [self = QPointer<SessionService>(this), token](const ApiClient::Result &result) {
+            // Între timp s-a ieșit din cont sau s-a intrat în altul.
+            if (!self || self->m_token != token)
                 return;
             if (!result.ok) {
                 qWarning() << "get_account:" << result.error;
                 return;
             }
-            self->setAccount(result.data.toObject());
+            self->takeAccount(result.data.toObject());
         });
+}
+
+void SessionService::refreshAccountIfNeeded()
+{
+    if (!m_token.isEmpty() && !m_accountFresh && ApiClient::instance()->online()
+        && QGuiApplication::applicationState() == Qt::ApplicationActive) {
+        loadAccount();
+    }
+}
+
+// Contul, așa cum l-a dat serverul: pe ecran și păstrat pe telefon.
+void SessionService::takeAccount(const QJsonObject &account)
+{
+    // Un răspuns venit după ieșirea din cont nu mai are ce căuta aici.
+    if (m_token.isEmpty())
+        return;
+    m_accountFresh = true;
+    LocalCache::save(kAccountCache, account);
+    setAccount(account);
 }
 
 void SessionService::setAccount(const QJsonObject &account)
@@ -294,7 +326,7 @@ void SessionService::updateName(const QString &firstName, const QString &lastNam
                 return;
             }
             // Răspunsul e contul, ca la get_account.
-            self->setAccount(result.data.toObject());
+            self->takeAccount(result.data.toObject());
             emit self->nameUpdated();
         });
 }
@@ -316,7 +348,7 @@ void SessionService::removeEmail()
                 return;
             }
             // Răspunsul e contul, fără email (ca la get_account).
-            self->setAccount(result.data.toObject());
+            self->takeAccount(result.data.toObject());
             emit self->emailRemoved();
         });
 }
@@ -360,6 +392,7 @@ void SessionService::clearSession()
     ApiClient::instance()->setToken(QString());
     // Ce s-a păstrat pe telefon pentru contul ăsta: următorul om care intră nu-l vede.
     LocalCache::clear();
+    m_accountFresh = false;
     setAccount(QJsonObject());
     emit signedInChanged();
 }

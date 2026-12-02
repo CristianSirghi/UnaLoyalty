@@ -74,6 +74,15 @@ Page {
             refreshAll()
     }
 
+    // A revenit conexiunea: datele noi imediat, nu la următoarele 30 s.
+    Connections {
+        target: ApiClient
+        function onOnlineChanged() {
+            if (ApiClient.online && page.live)
+                page.refreshAll()
+        }
+    }
+
     Timer {
         interval: 30000
         repeat: true

@@ -88,10 +88,30 @@ Page {
             SessionService.startAddEmail(email.text)
     }
 
-    Component.onCompleted: {
-        firstName.text = SessionService.firstName
-        lastName.text = SessionService.lastName
-        email.text = SessionService.email
+    // Ce a pus pagina în câmpuri. Datele contului pot veni cât pagina e deschisă (aplicația a
+    // pornit fără internet): câmpurile neatinse le iau, cele scrise de om rămân. Altfel, un email
+    // gol, încă nevenit, ar arăta ca „șterge emailul”.
+    property string loadedFirstName
+    property string loadedLastName
+    property string loadedEmail
+
+    function takeAccount() {
+        if (firstName.text === loadedFirstName)
+            firstName.text = SessionService.firstName
+        if (lastName.text === loadedLastName)
+            lastName.text = SessionService.lastName
+        if (email.text === loadedEmail)
+            email.text = SessionService.email
+        loadedFirstName = SessionService.firstName
+        loadedLastName = SessionService.lastName
+        loadedEmail = SessionService.email
+    }
+
+    Component.onCompleted: takeAccount()
+
+    Connections {
+        target: SessionService
+        function onAccountChanged() { page.takeAccount() }
     }
 
     Connections {

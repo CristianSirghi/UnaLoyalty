@@ -58,6 +58,7 @@ qt_add_qml_module(UnaLoyalty
         src/components/containers/AppFlickable.qml
         src/components/display/AppValueRow.qml
         src/components/display/AppBusyIndicator.qml
+        src/components/display/AppNoticeBar.qml
         src/components/inputs/AppTextField.qml
         src/components/inputs/AppCodeField.qml
         src/components/inputs/AppWheelPicker.qml

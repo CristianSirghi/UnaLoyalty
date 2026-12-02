@@ -127,6 +127,14 @@ Window {
             }
         }
 
+        // Pe ambele taburi: serverul nu răspunde, deci datele pot fi vechi. Dispare singură.
+        AppNoticeBar {
+            Layout.fillWidth: true
+            shown: !ApiClient.online
+            text: qsTr("No connection")
+            iconPath: "M 2 2 L 22 22 M 12 19 H 12.01 M 8.5 15.5 A 5 5 0 0 1 15.5 15.5 M 5.5 12 A 9.2 9.2 0 0 1 18.5 12 M 2.5 8.5 A 13.4 13.4 0 0 1 21.5 8.5"
+        }
+
         AppNavBar {
             id: nav
             Layout.fillWidth: true
