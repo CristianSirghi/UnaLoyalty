@@ -50,6 +50,7 @@ qt_add_qml_module(UnaLoyalty
         src/components/icons/AppIcon.qml
         src/components/buttons/AppButton.qml
         src/components/buttons/AppIconButton.qml
+        src/components/buttons/AppImageButton.qml
         src/components/buttons/AppBackButton.qml
         src/components/buttons/AppSegmentedControl.qml
         src/components/navigation/AppNavBar.qml
@@ -74,6 +75,7 @@ qt_add_qml_module(UnaLoyalty
         src/cards/AddCardSlide.qml
         src/cards/CardCodePopup.qml
         src/cards/LocalBadge.qml
+        src/cards/GoogleWalletButton.qml
 
         # Istoric (bonuri)
         src/history/ReceiptRow.qml
@@ -93,6 +95,14 @@ qt_add_qml_module(UnaLoyalty
         src/auth/SignInPage.qml
         src/auth/RegisterPage.qml
         src/auth/CodePage.qml
+    RESOURCES
+        # Butoanele oficiale Google Wallet (desenul nu se schimbă)
+        src/cards/images/add-to-google-wallet-en.png
+        src/cards/images/add-to-google-wallet-ro.png
+        src/cards/images/add-to-google-wallet-ru.png
+        src/cards/images/add-to-google-wallet-compact-en.png
+        src/cards/images/add-to-google-wallet-compact-ro.png
+        src/cards/images/add-to-google-wallet-compact-ru.png
     SOURCES
         # Comun
         src/core/apiclient.h

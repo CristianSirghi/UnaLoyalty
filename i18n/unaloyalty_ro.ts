@@ -159,6 +159,29 @@
     </message>
 </context>
 <context>
+    <name>GoogleWalletButton</name>
+    <message>
+        <location filename="../src/cards/GoogleWalletButton.qml" line="31"/>
+        <source>Google Wallet could not be opened.</source>
+        <translation>Portofel Google nu a putut fi deschis.</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/GoogleWalletButton.qml" line="35"/>
+        <source>No connection to the server. Check the internet and try again.</source>
+        <translation>Nu există legătură cu serverul. Verifică internetul și încearcă din nou.</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/GoogleWalletButton.qml" line="36"/>
+        <source>The card could not be added to Google Wallet. Try again later.</source>
+        <translation>Cardul nu a putut fi adăugat în Portofel Google. Încearcă mai târziu.</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/GoogleWalletButton.qml" line="42"/>
+        <source>Add to Google Wallet</source>
+        <translation>Adăugați la Portofel Google</translation>
+    </message>
+</context>
+<context>
     <name>Main</name>
     <message>
         <location filename="../src/Main.qml" line="134"/>

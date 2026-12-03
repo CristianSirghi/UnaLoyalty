@@ -70,6 +70,7 @@ CardsService::CardsService(QQmlEngine *engine, QObject *parent)
         setRefreshing(false);
         setStale(false);
         setUpdatedAt({});
+        setWalletLinkBusy(false);
     });
     m_signedIn = session->signedIn();
     if (m_signedIn) {
@@ -104,6 +105,11 @@ QDateTime CardsService::updatedAt() const
     return m_updatedAt;
 }
 
+bool CardsService::walletLinkBusy() const
+{
+    return m_walletLinkBusy;
+}
+
 void CardsService::refresh()
 {
     // O cerere deja în drum aduce oricum datele proaspete.
@@ -135,6 +141,40 @@ void CardsService::setUpdatedAt(const QDateTime &updatedAt)
         return;
     m_updatedAt = updatedAt;
     emit updatedAtChanged();
+}
+
+void CardsService::setWalletLinkBusy(bool busy)
+{
+    if (m_walletLinkBusy == busy)
+        return;
+    m_walletLinkBusy = busy;
+    emit walletLinkBusyChanged();
+}
+
+void CardsService::requestWalletLink(const QString &barcode, const QString &language)
+{
+    if (!m_signedIn || m_walletLinkBusy)
+        return;
+    setWalletLinkBusy(true);
+    const QString token = ApiClient::instance()->token();
+    ApiClient::instance()->command(
+        QStringLiteral("get_wallet_link"),
+        {{QStringLiteral("card"), barcode}, {QStringLiteral("lang"), language}},
+        [self = QPointer<CardsService>(this), token](const ApiClient::Result &result) {
+            // Ca la loadCards: răspunsul altui cont nu mai contează.
+            if (!self || ApiClient::instance()->token() != token)
+                return;
+            self->setWalletLinkBusy(false);
+            const QUrl url(result.data.toObject().value(QLatin1String("URL")).toString());
+            // Se deschide doar pagina Google, orice ar fi venit în răspuns.
+            if (!result.ok || url.scheme() != QLatin1String("https")
+                || url.host() != QLatin1String("pay.google.com")) {
+                qWarning() << "get_wallet_link:" << result.error;
+                emit self->walletLinkFailed(!result.ok && result.network);
+                return;
+            }
+            emit self->walletLinkReady(url);
+        });
 }
 
 // La pornire: cardurile de data trecută, până răspunde serverul.

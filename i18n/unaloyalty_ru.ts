@@ -159,6 +159,29 @@
     </message>
 </context>
 <context>
+    <name>GoogleWalletButton</name>
+    <message>
+        <location filename="../src/cards/GoogleWalletButton.qml" line="31"/>
+        <source>Google Wallet could not be opened.</source>
+        <translation>Не удалось открыть Google Кошелек.</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/GoogleWalletButton.qml" line="35"/>
+        <source>No connection to the server. Check the internet and try again.</source>
+        <translation>Нет связи с сервером. Проверьте интернет и попробуйте снова.</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/GoogleWalletButton.qml" line="36"/>
+        <source>The card could not be added to Google Wallet. Try again later.</source>
+        <translation>Не удалось добавить карту в Google Кошелек. Попробуйте позже.</translation>
+    </message>
+    <message>
+        <location filename="../src/cards/GoogleWalletButton.qml" line="42"/>
+        <source>Add to Google Wallet</source>
+        <translation>Добавить в Google Кошелек</translation>
+    </message>
+</context>
+<context>
     <name>Main</name>
     <message>
         <location filename="../src/Main.qml" line="134"/>

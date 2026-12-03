@@ -10,6 +10,7 @@ import UnaLoyalty
 //    fiecare card are codul de bare gata de scanat (zero atingeri până la cod);
 //    ultimul din șir e „+ Adaugă un card”;
 //  - sub bandă, plăcile cu punctele și regulile cardului ales;
+//  - pe Android, sub plăci, „Add to Google Wallet”;
 //  - apoi ultimele bonuri ale cardului ales (sau un desen, dacă nu are).
 // Datele vin din C++ (CardsService, ReceiptsModel); aici doar se afișează.
 // Reîmprospătarea (punctele după o plată): trasă în jos (pull to refresh), la fiecare 30 s cât
@@ -293,6 +294,17 @@ Page {
                         }
                     }
                 }
+            }
+
+            // ---- Google Wallet: doar pe Android și doar un card activ (altul e refuzat) ----
+            GoogleWalletButton {
+                Layout.fillWidth: true
+                Layout.leftMargin: Theme.spaceXl
+                Layout.rightMargin: Theme.spaceXl
+                Layout.topMargin: Theme.spaceL
+                visible: Qt.platform.os === "android" && page.selectedCard !== null
+                         && page.selectedCard.status === CardsModel.Active
+                barcode: page.selectedCard ? page.selectedCard.barcode : ""
             }
 
             // ---- Ultimele bonuri ----
