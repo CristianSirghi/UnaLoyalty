@@ -17,11 +17,12 @@ inline QString url()
     return QStringLiteral("http://una.md:3323/um/una_loyalty/etalonus_test.php");
 }
 
-// Politica de confidențialitate: o pagină web dată de același script, în limba cerută
-// ("ro", "ru", "en"). Se deschide în browser.
+// Politica de confidențialitate: o pagină web (docs/site/unaloyalty/privacy-policy.html), comună
+// tuturor clienților, în limba cerută ("ro", "ru", "en"). Se deschide în browser.
 inline QString privacyUrl(const QString &language)
 {
-    return url() + QStringLiteral("?cmd=privacy&lang=") + language;
+    return QStringLiteral("https://ios.unisim-soft.com/unaloyalty/privacy-policy.html?lang=")
+            + language;
 }
 
 } // namespace ServerConfig

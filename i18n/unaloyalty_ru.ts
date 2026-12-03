@@ -4,14 +4,19 @@
 <context>
     <name>AboutPage</name>
     <message>
-        <location filename="../src/profile/AboutPage.qml" line="10"/>
+        <location filename="../src/profile/AboutPage.qml" line="11"/>
         <source>About the app</source>
         <translation>О приложении</translation>
     </message>
     <message>
-        <location filename="../src/profile/AboutPage.qml" line="60"/>
+        <location filename="../src/profile/AboutPage.qml" line="61"/>
         <source>Version %1</source>
         <translation>Версия %1</translation>
+    </message>
+    <message>
+        <location filename="../src/profile/AboutPage.qml" line="78"/>
+        <source>Privacy Policy</source>
+        <translation>Политика конфиденциальности</translation>
     </message>
 </context>
 <context>

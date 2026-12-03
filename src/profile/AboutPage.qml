@@ -3,7 +3,8 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import UnaLoyalty
 
-// Despre aplicație: numele și versiunea. Se deschide din Profil.
+// Despre aplicație: numele, versiunea și politica de confidențialitate (se deschide în browser, în
+// limba aplicației). Se deschide din Profil.
 // Versiunea vine din CMakeLists.txt (project(... VERSION ...)), prin main.cpp.
 Page {
     id: page
@@ -62,6 +63,23 @@ Page {
                     font.pixelSize: Theme.fontBodySmall
                     elide: Text.ElideRight
                 }
+            }
+        }
+
+        Rectangle {
+            Layout.fillWidth: true
+            implicitHeight: privacyRow.implicitHeight
+            radius: Theme.radiusM
+            color: Theme.surface
+
+            ProfileRow {
+                id: privacyRow
+                anchors.fill: parent
+                text: qsTr("Privacy Policy")
+                showArrow: true
+                first: true
+                last: true
+                onClicked: Qt.openUrlExternally(ProfileService.privacyUrl)
             }
         }
     }
